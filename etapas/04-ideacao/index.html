@@ -3,98 +3,542 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Etapa 4: Ideação · Instruções da Etapa</title>
+<title>Etapa 4: Ideação · Avaliação do Pé Diabético no PEC</title>
 <link rel="icon" type="image/svg+xml" href="../../assets/icone-pe-saude.svg">
+<meta name="description" content="Etapa de Ideação: Task Analysis (HTA), Brainwriting com 25 ideias transcritas, Crazy 8 e Opportunity Solution Tree.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-card: #fef08a;
-    --border-color: #854d0e;
-    --ink: #422006;
+    --ink: #1e293b;
+    --ink-soft: #64748b;
+    --border-dark: #1e293b;
+    --yellow-bg: #fef08a;
+    --yellow-deep: #854d0e;
+    --mint-bg: #bbf7d0;
+    --cyan-bg: #a5f3fc;
+    --lavender-bg: #c7d2fe;
+    --rose-bg: #fbcfe8;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Inter', system-ui, sans-serif; color: #1e293b; line-height: 1.6;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
     background-color: #fbfbfc;
     background-image: 
-      linear-gradient(to right, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
     background-size: 24px 24px;
-    min-height: 100vh; padding: 40px 20px 80px;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
   }
-  .wrap { width: min(860px, 100%); margin: 0 auto; }
-  .top-nav { margin-bottom: 24px; }
+  .wrap { width: min(1100px, 100%); margin: 0 auto; }
+
+  /* Top Nav */
+  .top-nav { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   .btn-back {
     display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    font-size: 14px; font-weight: 700; color: #1e293b; padding: 8px 16px;
-    background: #fff; border: 2px solid #0f172a; border-radius: 999px;
-    box-shadow: 2px 3px 0 #0f172a; transition: all .15s;
+    font-size: 14px; font-weight: 800; color: #0f172a; padding: 8px 16px;
+    background: #fff; border: 2.5px solid var(--border-dark); border-radius: 999px;
+    box-shadow: 2px 3px 0 var(--border-dark); transition: all .15s;
   }
-  .btn-back:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 #0f172a; }
+  .btn-back:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 var(--border-dark); background: #f8fafc; }
 
-  .content-card {
-    background: #fff; border: 3px solid #0f172a; border-radius: 24px; padding: 36px;
-    box-shadow: 6px 8px 0 #0f172a; margin-bottom: 30px;
+  .doc-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-doc {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 12px;
+    font-size: 13px; font-weight: 700; text-decoration: none; background: #fff; color: var(--ink);
+    border: 2px solid var(--border-dark); box-shadow: 2px 2px 0 var(--border-dark); transition: all .15s;
+  }
+  .btn-doc:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 var(--border-dark); }
+
+  /* Header Card */
+  .header-card {
+    background: #fff; border: 3px solid var(--border-dark); border-radius: 24px;
+    padding: 32px; box-shadow: 6px 8px 0 var(--border-dark); margin-bottom: 32px;
   }
   .badge-step {
     display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 12px;
     font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
-    background: var(--bg-card); color: var(--border-color); border: 2px solid var(--border-color); margin-bottom: 12px;
+    background: var(--yellow-bg); color: var(--yellow-deep); border: 2px solid var(--border-dark);
+    box-shadow: 2px 2px 0 var(--border-dark); margin-bottom: 12px;
   }
-  h1 { font-family: 'Outfit', sans-serif; font-size: 34px; letter-spacing: -.02em; margin-bottom: 12px; }
-  .sub { font-size: 16px; color: #64748b; margin-bottom: 24px; }
+  h1 { font-family: 'Outfit', sans-serif; font-size: clamp(30px, 4vw, 42px); font-weight: 900; letter-spacing: -.02em; margin-bottom: 10px; }
+  .lead { font-size: 16px; color: var(--ink-soft); max-width: 840px; }
 
-  .instruction-alert {
-    background: #fefce8; border: 2px solid #fde047; border-left: 6px solid #ca8a04;
-    border-radius: 14px; padding: 18px 20px; font-size: 15px; color: #713f12; margin-bottom: 28px;
+  /* 4 Ferramentas */
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 36px; }
+  .tool-card {
+    background: #fff; border: 2.5px solid var(--border-dark); border-radius: 16px;
+    padding: 18px 14px; box-shadow: 3px 4px 0 var(--border-dark);
+  }
+  .tool-mode {
+    display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; padding: 2px 8px; border-radius: 6px; border: 1.5px solid var(--border-dark);
+    margin-bottom: 8px; background: #f8fafc;
+  }
+  .tool-card h3 { font-family: 'Outfit'; font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .tool-card p { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+
+  /* Section Box */
+  .section-box {
+    background: #fff; border: 3px solid var(--border-dark); border-radius: 24px;
+    padding: 32px; box-shadow: 6px 8px 0 var(--border-dark); margin-bottom: 36px;
+  }
+  h2 { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .sub { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 22px; }
+
+  /* HTA Context Grid */
+  .hta-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+  .hta-card {
+    background: #f8fafc; border: 2px solid var(--border-dark); border-radius: 16px;
+    padding: 16px; box-shadow: 3px 3px 0 var(--border-dark);
+  }
+  .hta-card.focus { background: #0f172a; color: #fff; }
+  .hta-card.focus p { color: #cbd5e1; }
+  .hta-card.gap { background: #fef9c3; }
+  .hta-card h4 { font-family: 'Outfit'; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  .hta-card p, .hta-card li { font-size: 13px; line-height: 1.45; }
+  .hta-card ul { list-style: none; display: grid; gap: 4px; }
+
+  /* HTA 5 Steps */
+  .hta-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .hta-col {
+    background: #f8fafc; border: 2px solid var(--border-dark); border-radius: 16px;
+    padding: 14px 12px; box-shadow: 2px 3px 0 var(--border-dark);
+  }
+  .hta-col-head {
+    background: #0f172a; color: #fff; border-radius: 10px; padding: 8px 10px;
+    font-family: 'Outfit'; font-size: 13.5px; font-weight: 800; text-align: center; margin-bottom: 10px;
+  }
+  .hta-subtasks { list-style: none; display: grid; gap: 8px; }
+  .hta-subtasks li {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 8px 10px;
+    font-size: 12.2px; line-height: 1.38;
+  }
+  .hta-subtasks li.friction {
+    background: #ecfdf5; border: 2px solid #059669; font-weight: 600;
+  }
+  .legend-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 12.5px; color: var(--ink-soft); }
+  .legend-dot { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .swatch-fric { background: #ecfdf5; border: 2px solid #059669; }
+  .swatch-ok { background: #fff; border: 1.5px solid #cbd5e1; }
+
+  /* Brainwriting */
+  .bw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .bw-col {
+    background: #f8fafc; border: 2.5px solid var(--border-dark); border-radius: 18px;
+    padding: 18px 14px; box-shadow: 3px 4px 0 var(--border-dark);
+  }
+  .bw-col-head {
+    border-radius: 12px; padding: 10px 12px; border: 2px solid var(--border-dark);
+    margin-bottom: 12px;
+  }
+  .bw-a .bw-col-head { background: var(--lavender-bg); }
+  .bw-b .bw-col-head { background: var(--cyan-bg); }
+  .bw-c .bw-col-head { background: var(--mint-bg); }
+  .bw-col-head h3 { font-family: 'Outfit'; font-size: 16px; font-weight: 800; }
+  .bw-col-head p { font-size: 12px; color: #334155; margin-top: 4px; line-height: 1.35; }
+
+  .idea-list { list-style: none; display: grid; gap: 8px; }
+  .idea-item {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px;
+    padding: 9px 10px; font-size: 12.5px; line-height: 1.4;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .idea-item.voted {
+    background: #ecfdf5; border: 2px solid #059669; box-shadow: 2px 2px 0 #059669; font-weight: 600;
+  }
+  .author-tag {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; border: 1.5px solid var(--border-dark);
+    background: #fff;
+  }
+  .a-j { background: #fef08a; }
+  .a-k { background: #bfdbfe; }
+  .a-w { background: #bbf7d0; }
+  .vote-pill {
+    display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 999px; background: #059669; color: #fff; margin-left: 4px;
   }
 
-  h2 { font-family: 'Outfit', sans-serif; font-size: 22px; margin: 24px 0 12px; color: #0f172a; }
-  ol { padding-left: 20px; margin-bottom: 24px; }
-  li { margin-bottom: 12px; font-size: 15px; }
-  li strong { color: #0f172a; }
+  /* Crazy 8 Flow */
+  .crazy-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+  .crazy-card {
+    background: #fff; border: 2.5px solid var(--border-dark); border-radius: 16px;
+    padding: 16px 14px; box-shadow: 3px 4px 0 var(--border-dark);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .crazy-num {
+    display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+    border-radius: 50%; background: #0f172a; color: #fff; font-family: 'Outfit'; font-weight: 800;
+    font-size: 13px; margin-bottom: 8px;
+  }
+  .crazy-card h4 { font-family: 'Outfit'; font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  .crazy-card p { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; margin-bottom: 10px; }
+  .crazy-src {
+    font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9;
+    padding: 3px 8px; border-radius: 999px; border: 1px solid #cbd5e1; align-self: flex-start;
+  }
 
-  .box-method {
-    background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 16px; padding: 20px; margin-top: 24px;
-    font-size: 14px; color: #475569;
+  .split-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .note-panel {
+    border: 2.5px solid var(--border-dark); border-radius: 16px; padding: 18px 20px;
+    box-shadow: 3px 4px 0 var(--border-dark);
+  }
+  .note-panel.dark { background: #0f172a; color: #fff; }
+  .note-panel.dark li { color: #e2e8f0; }
+  .note-panel.light { background: #f8fafc; }
+  .note-panel h4 { font-family: 'Outfit'; font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+  .note-panel ul { list-style: none; display: grid; gap: 6px; font-size: 13px; }
+  .note-panel li { padding-left: 14px; position: relative; }
+  .note-panel li::before { content: "-"; position: absolute; left: 0; font-weight: 800; }
+
+  /* Opportunity Solution Tree */
+  .ost-outcome {
+    background: #0f172a; color: #fff; border: 2.5px solid var(--border-dark); border-radius: 16px;
+    padding: 16px 20px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .ost-outcome span { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #86efac; display: block; }
+  .ost-outcome strong { font-family: 'Outfit'; font-size: 19px; }
+
+  .ost-table-box { border: 2px solid var(--border-dark); border-radius: 16px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+  th { background: #f1f5f9; padding: 12px 14px; text-align: left; font-weight: 800; border-bottom: 2px solid var(--border-dark); }
+  td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .prio-badge {
+    display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--border-dark);
+    margin-left: 6px; vertical-align: middle;
+  }
+  .p-must { background: #0f172a; color: #fff; }
+  .p-should { background: #a5f3fc; color: #0f172a; }
+  .p-nova { background: #bbf7d0; color: #166534; }
+
+  footer {
+    text-align: center; font-size: 13px; color: var(--ink-soft); padding-top: 24px;
+    border-top: 2px solid rgba(0,0,0,0.06); margin-top: 40px;
+  }
+
+  @media (max-width: 960px) {
+    .tools-grid, .hta-meta, .hta-flow, .bw-grid, .crazy-flow, .split-notes { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
+
 <div class="wrap">
-  <div class="top-nav">
+  <nav class="top-nav">
     <a href="../../index.html" class="btn-back">← Voltar para a Linha do Tempo</a>
+    <div class="doc-links">
+      <a href="../../documentos/04-ideacao/Brainwriting%20-%20Ideacao%20Pe%20Diabetico.pdf" class="btn-doc" target="_blank">Roteiro Brainwriting (PDF)</a>
+      <a href="../../documentos/05-prototipacao/SLIDES%20Completo%20-%20Briefing%20a%20Prototipacao%20Pe%20Diabetico.pdf" class="btn-doc" target="_blank">Slides Completos (PDF)</a>
+      <a href="../05-prototipacao/index.html" class="btn-doc" style="background: #fbcfe8;">Próxima: Prototipação →</a>
+    </div>
+  </nav>
+
+  <header class="header-card">
+    <span class="badge-step">Etapa 4 Concluída</span>
+    <h1>Ideação: da Tarefa Atual às Telas do MVP</h1>
+    <p class="lead">Gerar e explorar ideias de solução para as funcionalidades priorizadas no MoSCoW antes de prototipar, seguindo a ordem dos modos de ideação: empatia, divergência, estrutura e avaliação (Wazlawick et al., 2025).</p>
+  </header>
+
+  <!-- 4 FERRAMENTAS -->
+  <div class="tools-grid">
+    <div class="tool-card">
+      <span class="tool-mode">01 · Empatia</span>
+      <h3>Task Analysis (HTA)</h3>
+      <p>Como a avaliação do pé é feita hoje pela Camila e exatamente onde o fluxo trava.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tool-mode">02 · Divergência</span>
+      <h3>Brainwriting</h3>
+      <p>25 ideias geradas em silêncio em 3 rodadas de 5 minutos, votadas pela equipe.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tool-mode">03 · Divergência</span>
+      <h3>Crazy 8</h3>
+      <p>24 esboços rápidos (8 telas em 8 minutos por integrante) consolidados em 5 telas.</p>
+    </div>
+    <div class="tool-card">
+      <span class="tool-mode">04 · Estrutura</span>
+      <h3>Opportunity Solution Tree</h3>
+      <p>Conecta o resultado desejado a cada dor da usuária e às soluções priorizadas.</p>
+    </div>
   </div>
 
-  <article class="content-card">
-    <span class="badge-step">Etapa 4 · Em Breve</span>
-    <h1>Etapa de Ideação & Arquitetura</h1>
-    <p class="sub">Geração de alternativas de solução e estruturação dos fluxos (Wazlawick et al., 2025, Capítulo 7).</p>
+  <!-- 1. TASK ANALYSIS (HTA) -->
+  <section class="section-box">
+    <h2>1. Task Analysis (HTA): fluxo atual passo a passo</h2>
+    <p class="sub">Análise hierárquica da tarefa de avaliar e registrar o pé do paciente com diabetes na consulta da UBS, evidenciando os pontos de fricção.</p>
 
-    <div class="instruction-alert">
-      📌 <strong>Instruções para o Grupo:</strong> Esta etapa começará logo após a entrega da etapa de Definição. O foco principal não é programar, mas sim gerar o máximo de ideias visuais sobre como o formulário se encaixa na tela de atendimento do PEC.
+    <div class="hta-meta">
+      <div class="hta-card">
+        <h4>Gatilhos e Saída Pretendida</h4>
+        <ul>
+          <li><strong>Gatilhos:</strong> consulta de acompanhamento de DM; aviso do ACS sobre ferida; paciente sem código no filtro do PEC.</li>
+          <li><strong>Saída:</strong> avaliação registrada, código SIGTAP lançado e conduta definida.</li>
+        </ul>
+      </div>
+      <div class="hta-card focus">
+        <h4>Objetivo da Usuária (Camila)</h4>
+        <p>Avaliar e registrar o pé de um paciente com diabetes durante a consulta na UBS, sem perder tempo e sem depender apenas da memória.</p>
+      </div>
+      <div class="hta-card gap">
+        <h4>Lacuna de Conhecimento Requerido</h4>
+        <p><strong>Hoje ficam só na cabeça da profissional:</strong> os critérios para classificar o risco e definir o prazo de retorno. Um bom design coloca esse conhecimento dentro do produto.</p>
+      </div>
     </div>
 
-    <h2>Roteiro do que devemos produzir:</h2>
-    <ol>
-      <li><strong>Mapeamento do Fluxo da Consulta (Diagrama de Atividades):</strong>
-        Desenhar o fluxo pelo qual a enfermeira Camila navega no PEC: Início da Consulta → Subjetivo/Objetivo (SOAP) → Abertura do Formulário do Pé → Registro nos 3 Eixos → Confirmação do Risco → Finalização e Disparo do Procedimento.
-      </li>
-      <li><strong>Dinâmica de Crazy Eights / Esboços Rápidos:</strong>
-        Cada integrante faz 8 esboços rápidos em 8 minutos de como os campos clicáveis por pé poderiam ser organizados visualmente (ex.: desenho do pé com botões vs. abas por eixo).
-      </li>
-      <li><strong>Arquitetura de Informação & Wireframes de Baixa Fidelidade:</strong>
-        Consolidar a melhor ideia em wireframes desenhados ou rascunhados, definindo claramente onde fica o botão de alternância entre monofilamento e Teste de Ipswich e onde o cálculo de risco é sugerido.
-      </li>
-    </ol>
-
-    <div class="box-method">
-      📖 <strong>Referência Metodológica:</strong> Livro <em>Desenvolvimento de Software Centrado no Usuário</em>, Capítulo 7 (Ideação) e Seção 7.3 (Esboços e Wireframes).
+    <div class="hta-flow">
+      <div class="hta-col">
+        <div class="hta-col-head">1. Identificar paciente</div>
+        <ul class="hta-subtasks">
+          <li>1.1 Filtrar diabéticos em "condições de saúde" no PEC</li>
+          <li class="friction">1.2 Conferir, paciente a paciente, se o código foi lançado</li>
+          <li class="friction">1.3 Ou: esperar o aviso do ACS</li>
+        </ul>
+      </div>
+      <div class="hta-col">
+        <div class="hta-col-head">2. Preparar o exame</div>
+        <ul class="hta-subtasks">
+          <li class="friction">2.1 Consulta cheia: PA, CA, glicemia, HbA1c, alimentação</li>
+          <li>2.2 Pedir para tirar os calçados</li>
+        </ul>
+      </div>
+      <div class="hta-col">
+        <div class="hta-col-head">3. Examinar os pés</div>
+        <ul class="hta-subtasks">
+          <li>3.1 Inspecionar pele e unhas</li>
+          <li>3.2 Palpar pulsos tibial e pedioso</li>
+          <li class="friction">3.3 Sensibilidade com fio dental</li>
+          <li class="friction">3.4 Diapasão: não realizado</li>
+        </ul>
+      </div>
+      <div class="hta-col">
+        <div class="hta-col-head">4. Decidir a conduta</div>
+        <ul class="hta-subtasks">
+          <li class="friction">4.1 Julgar o risco pela experiência, sem critério</li>
+          <li>4.2 Definir retorno ou curativos</li>
+          <li>4.3 Risco muito alto: médico → vascular</li>
+        </ul>
+      </div>
+      <div class="hta-col">
+        <div class="hta-col-head">5. Registrar</div>
+        <ul class="hta-subtasks">
+          <li class="friction">5.1 Preencher e arquivar a ficha de papel</li>
+          <li class="friction">5.2 Escrever no PEC em texto livre (250 caracteres por perna)</li>
+          <li class="friction">5.3 Lançar o código SIGTAP: o risco não fica registrado</li>
+        </ul>
+      </div>
     </div>
-  </article>
+
+    <div class="legend-row">
+      <span class="legend-dot"><span class="swatch swatch-fric"></span> Ponto de fricção identificado</span>
+      <span class="legend-dot"><span class="swatch swatch-ok"></span> Etapa sem fricção crítica</span>
+      <span class="legend-dot"><strong>Artefatos atuais:</strong> Ficha de papel · Fio dental · PEC · Pastas por grupo</span>
+    </div>
+  </section>
+
+  <!-- 2. BRAINWRITING -->
+  <section class="section-box">
+    <h2>2. Brainwriting: 25 ideias geradas em silêncio</h2>
+    <p class="sub">Dinâmica em papel com 3 participantes (J = Jennifer, K = Karen, W = Willy), 3 rodadas de 5 minutos e votação final (2 votos por pessoa em cada folha).</p>
+
+    <div class="bw-grid">
+      <!-- FOLHA A -->
+      <div class="bw-col bw-a">
+        <div class="bw-col-head">
+          <h3>Folha A · Registro do exame</h3>
+          <p>Como tornar o registro rápido, sem texto livre e possível mesmo sem monofilamento e diapasão?</p>
+        </div>
+        <ul class="idea-list">
+          <li class="idea-item"><span class="author-tag a-j">J</span><span>Formulário clicável dentro do PEC</span></li>
+          <li class="idea-item"><span class="author-tag a-j">J</span><span>Sem monofilamento, a inspeção e a palpação já dão uma noção de risco</span></li>
+          <li class="idea-item voted"><span class="author-tag a-j">J</span><span>Formulário abre logo após o registro do CIAP/CID-10 de diabetes <span class="vote-pill">Votada</span></span></li>
+          <li class="idea-item voted"><span class="author-tag a-k">K</span><span>Campos padronizados, com opções de seleção prontas <span class="vote-pill">Votada</span></span></li>
+          <li class="idea-item"><span class="author-tag a-k">K</span><span>Formulário simples, com os dados mínimos, sem obrigar monofilamento ou diapasão</span></li>
+          <li class="idea-item voted"><span class="author-tag a-k">K</span><span>Regiões do pé identificadas por cor, clicáveis por setores <span class="vote-pill">Votada</span></span></li>
+          <li class="idea-item"><span class="author-tag a-w">W</span><span>Fazer o exame físico</span></li>
+          <li class="idea-item"><span class="author-tag a-w">W</span><span>Análise visual do pé</span></li>
+          <li class="idea-item"><span class="author-tag a-w">W</span><span>Histórico familiar do paciente</span></li>
+        </ul>
+      </div>
+
+      <!-- FOLHA B -->
+      <div class="bw-col bw-b">
+        <div class="bw-col-head">
+          <h3>Folha B · Classificação de risco</h3>
+          <p>Como fazer o sistema classificar o risco sem tirar a decisão da enfermeira?</p>
+        </div>
+        <ul class="idea-list">
+          <li class="idea-item"><span class="author-tag a-k">K</span><span>Botão de confirmação da classificação pela enfermeira</span></li>
+          <li class="idea-item voted"><span class="author-tag a-k">K</span><span>Resumo da justificativa do risco mostrado na tela <span class="vote-pill">Votada</span></span></li>
+          <li class="idea-item"><span class="author-tag a-k">K</span><span>Classificação padronizada, que a enfermeira conheça</span></li>
+          <li class="idea-item"><span class="author-tag a-w">W</span><span>Análise do caso junto com a enfermeira</span></li>
+          <li class="idea-item"><span class="author-tag a-w">W</span><span>Quadro de risco classificado pela enfermeira</span></li>
+          <li class="idea-item voted"><span class="author-tag a-w">W</span><span>Enfermeira confirma a classificação; se não estiver correta, volta ao início <span class="vote-pill">Votada</span></span></li>
+          <li class="idea-item"><span class="author-tag a-j">J</span><span>A enfermeira classifica no formulário com base no que observa</span></li>
+          <li class="idea-item"><span class="author-tag a-j">J</span><span>Classificação segue os protocolos que a enfermeira já usa</span></li>
+          <li class="idea-item"><span class="author-tag a-j">J</span><span>O formulário evita o retrabalho da ficha e facilita a busca ativa</span></li>
+        </ul>
+      </div>
+
+      <!-- FOLHA C -->
+      <div class="bw-col bw-c">
+        <div class="bw-col-head">
+          <h3>Folha C · Busca ativa</h3>
+          <p>Como saber quem está atrasado ou com risco alto sem depender só do ACS?</p>
+        </div>
+        <ul class="idea-list">
+          <li class="idea-item"><span class="author-tag a-w">W</span><span>Prazos, notificações e dashboard com o status do paciente</span></li>
+          <li class="idea-item"><span class="author-tag a-j">J</span><span>PEC gera um relatório com os pacientes de risco</span></li>
+          <li class="idea-item voted"><span class="author-tag a-j">J</span><span>PEC envia uma lista para os ACS e as enfermeiras fazerem a busca ativa <span class="vote-pill">Votada</span></span></li>
+          <li class="idea-item"><span class="author-tag a-j">J</span><span>Após o formulário, o sistema classifica e sugere datas de novas avaliações</span></li>
+          <li class="idea-item"><span class="author-tag a-k">K</span><span>Agendamento do retorno do diabético atendido por outra área</span></li>
+          <li class="idea-item voted"><span class="author-tag a-k">K</span><span>Alerta na triagem, para qualquer consulta <span class="vote-pill">Votada</span></span></li>
+          <li class="idea-item voted"><span class="author-tag a-k">K</span><span>Lista de diabéticos atendidos no mês sem avaliação do pé <span class="vote-pill">Votada</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CRAZY 8 -->
+  <section class="section-box">
+    <h2>3. Crazy 8: o fluxo de 5 telas que foi para o protótipo</h2>
+    <p class="sub">Três folhas dobradas em 8 quadros (1 minuto por quadro = 24 telas esboçadas). Os pontos em comum convergiram em cinco telas sequenciais:</p>
+
+    <div class="crazy-flow">
+      <div class="crazy-card">
+        <div>
+          <div class="crazy-num">1</div>
+          <h4>Abrir pelo prontuário</h4>
+          <p>No SOAP ou em "membros inferiores": botão Pé, ou formulário aberto após CID/CIAP de DM.</p>
+        </div>
+        <span class="crazy-src">Esboços: 1 · 2</span>
+      </div>
+      <div class="crazy-card">
+        <div>
+          <div class="crazy-num">2</div>
+          <h4>Examinar cada pé</h4>
+          <p>Direito e esquerdo: inspeção, sensibilidade, pulsos e deformidades em campos clicáveis com desenho do pé.</p>
+        </div>
+        <span class="crazy-src">Esboços: 1 · 2 · 3</span>
+      </div>
+      <div class="crazy-card">
+        <div>
+          <div class="crazy-num">3</div>
+          <h4>Ver o risco sugerido</h4>
+          <p>Categoria 0 a 3 com a justificativa clínica visível; a enfermeira confirma ou edita.</p>
+        </div>
+        <span class="crazy-src">Esboços: 1 · 2 · 3</span>
+      </div>
+      <div class="crazy-card">
+        <div>
+          <div class="crazy-num">4</div>
+          <h4>Definir a conduta</h4>
+          <p>Retorno sugerido conforme o risco, opção de agendar e encaminhar em casos de risco alto.</p>
+        </div>
+        <span class="crazy-src">Esboços: 1 · 2 · 3</span>
+      </div>
+      <div class="crazy-card">
+        <div>
+          <div class="crazy-num">5</div>
+          <h4>Confirmar o registro</h4>
+          <p>Resumo estruturado por pé e confirmação de lançamento automático do código SIGTAP.</p>
+        </div>
+        <span class="crazy-src">Esboços: 1 · 2</span>
+      </div>
+    </div>
+
+    <div class="split-notes">
+      <div class="note-panel dark">
+        <h4>Fora da consulta: busca ativa</h4>
+        <ul>
+          <li>Lista dos diabéticos atendidos no mês sem avaliação do pé (Esboço 1)</li>
+          <li>Alerta no histórico do paciente (Esboço 1)</li>
+          <li>Notificação de prazos de retorno (Esboço 3)</li>
+        </ul>
+      </div>
+      <div class="note-panel light">
+        <h4>Fica para depois (fora do MVP)</h4>
+        <ul>
+          <li>Linha do tempo com fotos do pé (Won't have: IA por foto)</li>
+          <li>Dashboard de gestão (Could have)</li>
+          <li>Plano de autocuidado para o paciente (Could have)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OPPORTUNITY SOLUTION TREE -->
+  <section class="section-box">
+    <h2>4. Opportunity Solution Tree: cada solução responde a uma dor</h2>
+    <p class="sub">Estrutura baseada em Teresa Torres (2021), conectando o resultado desejado às oportunidades (dores da usuária) e às soluções com prioridade MoSCoW.</p>
+
+    <div class="ost-outcome">
+      <div>
+        <span>Resultado Desejado</span>
+        <strong>Mais avaliações do pé completas e com o risco registrado no PEC</strong>
+      </div>
+    </div>
+
+    <div class="ost-table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Oportunidade (Dor da Usuária)</th>
+            <th>Solução Principal</th>
+            <th>Solução Complementar / Nova Ideia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Não consigo registrar o exame de forma estruturada e rápida</strong></td>
+            <td>Formulário estruturado e curto, por pé <span class="prio-badge p-must">Must</span></td>
+            <td>Abre após o CIAP/CID de DM <span class="prio-badge p-nova">Nova</span></td>
+          </tr>
+          <tr>
+            <td><strong>Não tenho onde registrar o risco nem critério para classificar</strong></td>
+            <td>Risco IWGDF sugerido, com o motivo <span class="prio-badge p-must">Must</span></td>
+            <td>Profissional confirma ou altera <span class="prio-badge p-must">Must</span></td>
+          </tr>
+          <tr>
+            <td><strong>Registro tudo duas vezes</strong></td>
+            <td>Registro único no PEC <span class="prio-badge p-must">Must</span></td>
+            <td>Código SIGTAP automático <span class="prio-badge p-must">Must</span></td>
+          </tr>
+          <tr>
+            <td><strong>Não sei quem está atrasado sem o ACS</strong></td>
+            <td>Data de retorno sugerida <span class="prio-badge p-should">Should</span></td>
+            <td>Alerta na triagem e lista sem avaliação, também para os ACS <span class="prio-badge p-nova">Nova</span></td>
+          </tr>
+          <tr>
+            <td><strong>Não vejo a avaliação anterior</strong></td>
+            <td>Avaliação anterior visível <span class="prio-badge p-should">Should</span></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>Não tenho instrumento para o teste de sensibilidade</strong></td>
+            <td>Teste de Ipswich, com aviso <span class="prio-badge p-should">Should</span></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Universidade Federal de Santa Catarina · Mestrado Profissional em Informática em Saúde · 2026
+  </footer>
 </div>
+
 </body>
 </html>
-

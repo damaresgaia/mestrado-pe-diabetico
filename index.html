@@ -8,20 +8,20 @@
 <meta name="description" content="Linha do tempo e portal metodológico do projeto: processo de desenvolvimento centrado no usuário para avaliação do pé diabético no PEC e-SUS APS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #1e293b;
     --ink-soft: #64748b;
     --border-dark: #1e293b;
     
-    /* Cores das colunas estilo ilustração */
-    --c-1-bg: #c7d2fe; /* Lavanda / Azul suave */
-    --c-2-bg: #a5f3fc; /* Ciano / Azul piscina */
-    --c-3-bg: #bbf7d0; /* Verde menta */
-    --c-4-bg: #fef08a; /* Amarelo ensolarado */
-    --c-5-bg: #fbcfe8; /* Rosa suave */
-    --c-6-bg: #e2e8f0; /* Cinza ardósia / Neutro */
+    /* Cores das colunas estilo sketchbook */
+    --c-1-bg: #c7d2fe;
+    --c-2-bg: #a5f3fc;
+    --c-3-bg: #bbf7d0;
+    --c-4-bg: #fef08a;
+    --c-5-bg: #fbcfe8;
+    --c-6-bg: #e2e8f0;
 
     --num-1: #818cf8;
     --num-2: #38bdf8;
@@ -36,7 +36,6 @@
     font-family: 'Inter', system-ui, sans-serif;
     color: var(--ink);
     line-height: 1.5;
-    /* Fundo de papel milimetrado / caderno de esboços */
     background-color: #fbfbfc;
     background-image: 
       linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
@@ -61,7 +60,7 @@
     color: #0f172a; margin-bottom: 8px; text-shadow: 2px 2px 0 rgba(0,0,0,0.06);
   }
   .timeline-sub {
-    font-size: 16.5px; color: var(--ink-soft); max-width: 740px; margin: 0 auto 16px;
+    font-size: 16.5px; color: var(--ink-soft); max-width: 760px; margin: 0 auto 16px;
   }
   .team-pill {
     display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
@@ -96,7 +95,7 @@
     .arrow-connector { display: block; }
   }
 
-  /* Cartão vertical estilo Doodle / Desenho */
+  /* Cartão vertical estilo Sketchbook */
   .time-card {
     border: 2.8px solid var(--border-dark);
     border-radius: 18px;
@@ -116,16 +115,16 @@
   /* Cores das colunas */
   .c-step-1 { background-color: var(--c-1-bg); }
   .c-step-2 { background-color: var(--c-2-bg); }
-  .c-step-3 { 
-    background-color: var(--c-3-bg);
+  .c-step-3 { background-color: var(--c-3-bg); }
+  .c-step-4 { background-color: var(--c-4-bg); }
+  .c-step-5 { 
+    background-color: var(--c-5-bg);
     border-width: 3.5px;
     box-shadow: 6px 8px 0 var(--border-dark);
   }
-  .c-step-4 { background-color: var(--c-4-bg); }
-  .c-step-5 { background-color: var(--c-5-bg); }
   .c-step-6 { background-color: var(--c-6-bg); }
 
-  /* Destaque "Estamos Aqui" no Step 3 */
+  /* Destaque "Estamos Aqui" no Step 5 */
   .current-pin {
     position: absolute;
     top: -15px;
@@ -195,16 +194,23 @@
     margin-bottom: 14px;
   }
 
-  /* Ilustração estilo doodle / ícone temático */
+  /* Ilustração vetorial temática */
   .doodle-box {
     text-align: center;
-    margin: 10px 0 16px;
-    height: 60px;
+    margin: 8px 0 16px;
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 34px;
-    filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.1));
+    color: #0f172a;
+  }
+  .doodle-box svg {
+    width: 42px;
+    height: 42px;
+    stroke: #0f172a;
+    stroke-width: 2;
+    fill: rgba(255,255,255,0.65);
+    filter: drop-shadow(2px 2px 0 rgba(15,23,42,0.18));
   }
 
   /* Botão de Ação dentro do Card */
@@ -225,6 +231,7 @@
     background: #fff;
     box-shadow: 2px 3px 0 var(--border-dark);
     transition: all .15s ease;
+    text-align: center;
   }
   .btn-step:hover {
     transform: translate(-1px, -1px);
@@ -241,10 +248,65 @@
     box-shadow: 4px 5px 0 rgba(0,0,0,0.4);
   }
 
+  /* Banner de acesso rápido ao Protótipo Funcional */
+  .proto-banner {
+    background: #0f172a;
+    color: #fff;
+    border: 3px solid var(--border-dark);
+    border-radius: 20px;
+    padding: 24px 28px;
+    box-shadow: 6px 8px 0 rgba(15, 23, 42, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .proto-banner h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .proto-banner p {
+    font-size: 14px;
+    color: #cbd5e1;
+    max-width: 660px;
+  }
+  .proto-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-proto {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 13.5px;
+    text-decoration: none;
+    border: 2px solid #fff;
+    transition: transform .15s ease;
+  }
+  .btn-proto-primary {
+    background: #fbcfe8;
+    color: #0f172a;
+    border-color: #fbcfe8;
+  }
+  .btn-proto-primary:hover { transform: translateY(-2px); background: #f9a8d4; }
+  .btn-proto-outline {
+    background: transparent;
+    color: #fff;
+  }
+  .btn-proto-outline:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); }
+
   /* Seção de Arquivo e Referências no Rodapé */
   .shelf-section {
     background: #fff; border: 2.8px solid var(--border-dark); border-radius: 20px;
-    padding: 28px; box-shadow: 6px 8px 0 var(--border-dark); margin-top: 50px;
+    padding: 28px; box-shadow: 6px 8px 0 var(--border-dark); margin-top: 20px;
   }
   .shelf-title {
     font-family: 'Outfit'; font-size: 22px; font-weight: 800; margin-bottom: 20px;
@@ -257,7 +319,7 @@
   }
   .shelf-col ul { list-style: none; display: grid; gap: 8px; font-size: 13.5px; }
   .shelf-col a { text-decoration: none; color: #0f172a; font-weight: 600; display: block; }
-  .shelf-col a:hover { text-decoration: underline; color: #3b82f6; }
+  .shelf-col a:hover { text-decoration: underline; color: #2563eb; }
   .shelf-col small { color: #64748b; font-size: 12px; display: block; }
 
   footer {
@@ -265,12 +327,12 @@
     font-weight: 500;
   }
 
-  /* Responsividade para telas menores */
+  /* Responsividade */
   @media(max-width: 1080px) {
-    .timeline-columns { grid-template-columns: repeat(3, 1fr); gap: 28px 16px; }
+    .timeline-columns { grid-template-columns: repeat(3, 1fr); gap: 36px 16px; }
   }
   @media(max-width: 680px) {
-    .timeline-columns { grid-template-columns: 1fr; gap: 28px; }
+    .timeline-columns { grid-template-columns: 1fr; gap: 32px; }
     .shelf-grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -292,25 +354,20 @@
     </div>
   </header>
 
-  <!-- TIMELINE CONTAINER ESTILO FREEEPIK -->
+  <!-- TIMELINE CONTAINER -->
   <main class="timeline-container">
 
-    <!-- SETAS PONTILHADAS CONECTIVAS SVG (EXIBIDAS EM TELAS LARGAS) -->
+    <!-- SETAS PONTILHADAS CONECTIVAS SVG -->
     <svg class="arrow-connector" viewBox="0 0 100 30" preserveAspectRatio="none">
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
         </marker>
       </defs>
-      <!-- 1 -> 2 (de ~8.3% a ~25%) -->
       <path d="M 9.5 24 Q 16.7 4, 23.5 22" stroke="#1e293b" stroke-width="0.75" stroke-dasharray="1.2 1.2" fill="none" marker-end="url(#arrow)"/>
-      <!-- 2 -> 3 (de ~25% a ~41.6%) -->
       <path d="M 26.2 24 Q 33.4 4, 40.2 22" stroke="#1e293b" stroke-width="0.75" stroke-dasharray="1.2 1.2" fill="none" marker-end="url(#arrow)"/>
-      <!-- 3 -> 4 (de ~41.6% a ~58.3%) -->
       <path d="M 42.8 24 Q 50.0 4, 56.8 22" stroke="#1e293b" stroke-width="0.75" stroke-dasharray="1.2 1.2" fill="none" marker-end="url(#arrow)"/>
-      <!-- 4 -> 5 (de ~58.3% a ~75%) -->
       <path d="M 59.5 24 Q 66.7 4, 73.5 22" stroke="#1e293b" stroke-width="0.75" stroke-dasharray="1.2 1.2" fill="none" marker-end="url(#arrow)"/>
-      <!-- 5 -> 6 (de ~75% a ~91.6%) -->
       <path d="M 76.2 24 Q 83.4 4, 90.2 22" stroke="#1e293b" stroke-width="0.75" stroke-dasharray="1.2 1.2" fill="none" marker-end="url(#arrow)"/>
     </svg>
 
@@ -324,7 +381,13 @@
           <h3 class="card-title">Briefing</h3>
           <p class="card-desc">Alinhamento do problema com o cliente e gestor. Definição do escopo no PEC, métricas do C4 e 1ª versão da Matriz CSD.</p>
         </div>
-        <div class="doodle-box">🤝</div>
+        <div class="doodle-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <rect x="8" y="2" width="8" height="4" rx="1"/>
+            <path d="M9 12h6M9 16h4"/>
+          </svg>
+        </div>
         <div class="card-action">
           <a href="etapas/01-briefing/index.html" class="btn-step">
             Ver Briefing →
@@ -340,7 +403,13 @@
           <h3 class="card-title">Imersão</h3>
           <p class="card-desc">Desk research com 32 achados no radar, benchmarking com 5 sistemas similares e entrevista com usuária real do PEC.</p>
         </div>
-        <div class="doodle-box">🔍</div>
+        <div class="doodle-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+            <circle cx="11" cy="11" r="3" fill="none"/>
+          </svg>
+        </div>
         <div class="card-action">
           <a href="etapas/02-imersao/index.html" class="btn-step">
             Ver Radar & Desk →
@@ -348,19 +417,24 @@
         </div>
       </article>
 
-      <!-- COLUNA 3: DEFINIÇÃO (ATUAL) -->
+      <!-- COLUNA 3: DEFINIÇÃO -->
       <article class="time-card c-step-3">
-        <span class="current-pin">Estamos Aqui</span>
         <div class="step-circle">3</div>
         <div class="card-top">
           <div class="card-year">Etapa 3</div>
           <h3 class="card-title">Definição & MVP</h3>
-          <p class="card-desc">Construção da Persona Camila, Mapa de Empatia, Canvas de Valor e priorização MoSCoW do MVP em 4 passos clínicos.</p>
+          <p class="card-desc">Persona Camila Andrade, Mapa de Empatia, Canvas de Proposta de Valor, priorização MoSCoW e Matriz CSD 3ª versão.</p>
         </div>
-        <div class="doodle-box">🎯</div>
+        <div class="doodle-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="5" fill="none"/>
+            <circle cx="12" cy="12" r="1.5" fill="#0f172a"/>
+          </svg>
+        </div>
         <div class="card-action">
-          <a href="etapas/03-definicao/index.html" class="btn-step btn-step-active">
-            Abrir MVP & MoSCoW ★
+          <a href="etapas/03-definicao/index.html" class="btn-step">
+            Ver MVP & MoSCoW →
           </a>
         </div>
       </article>
@@ -371,28 +445,39 @@
         <div class="card-top">
           <div class="card-year">Etapa 4</div>
           <h3 class="card-title">Ideação</h3>
-          <p class="card-desc">Esboços visuais da tela de exame, wireframes de baixa fidelidade e mapeamento do fluxo SOAP da consulta.</p>
+          <p class="card-desc">Task Analysis (HTA), Brainwriting com 25 ideias em 3 folhas, Crazy 8 (24 telas) e Opportunity Solution Tree.</p>
         </div>
-        <div class="doodle-box">💡</div>
+        <div class="doodle-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6M10 22h4"/>
+            <path d="M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z"/>
+          </svg>
+        </div>
         <div class="card-action">
           <a href="etapas/04-ideacao/index.html" class="btn-step">
-            Instruções da Etapa →
+            Ver Ideação →
           </a>
         </div>
       </article>
 
-      <!-- COLUNA 5: PROTOTIPAÇÃO -->
+      <!-- COLUNA 5: PROTOTIPAÇÃO (ATUAL) -->
       <article class="time-card c-step-5">
+        <span class="current-pin">Estamos Aqui</span>
         <div class="step-circle">5</div>
         <div class="card-top">
           <div class="card-year">Etapa 5</div>
           <h3 class="card-title">Prototipação</h3>
-          <p class="card-desc">Construção das telas navegáveis de alta fidelidade no Figma seguindo o Design System oficial do e-SUS APS.</p>
+          <p class="card-desc">Folha de componentes Bold/PEC, telas de baixa e média fidelidade e protótipo funcional do MVP rodando no navegador.</p>
         </div>
-        <div class="doodle-box">🎨</div>
+        <div class="doodle-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="14" rx="2"/>
+            <path d="M8 20h8M12 18v2M7 9h4M7 13h10"/>
+          </svg>
+        </div>
         <div class="card-action">
-          <a href="etapas/05-prototipacao/index.html" class="btn-step">
-            Instruções da Etapa →
+          <a href="etapas/05-prototipacao/index.html" class="btn-step btn-step-active">
+            Abrir Protótipo →
           </a>
         </div>
       </article>
@@ -403,9 +488,14 @@
         <div class="card-top">
           <div class="card-year">Etapa 6</div>
           <h3 class="card-title">Validação</h3>
-          <p class="card-desc">Testes empíricos com médicos e enfermeiros da APS, aferição do tempo de exame e aplicação da Escala SUS.</p>
+          <p class="card-desc">Testes empíricos do protótipo funcional com profissionais externos da APS, tempo de exame e Escala SUS.</p>
         </div>
-        <div class="doodle-box">✅</div>
+        <div class="doodle-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01" fill="none"/>
+          </svg>
+        </div>
         <div class="card-action">
           <a href="etapas/06-validacao/index.html" class="btn-step">
             Instruções da Etapa →
@@ -416,17 +506,34 @@
     </div>
   </main>
 
+  <!-- BANNER DO PROTÓTIPO FUNCIONAL -->
+  <section class="proto-banner">
+    <div>
+      <h2>Protótipo funcional do MVP disponível no navegador</h2>
+      <p>Os quatro requisitos Must have e os principais Should have em funcionamento com dados fictícios: exame por pé, cálculo IWGDF 2023, confirmação com justificativa obrigatória e disparo do SIGTAP 03.01.04.009-5.</p>
+    </div>
+    <div class="proto-actions">
+      <a href="https://claude.ai/artifact/GBBPLfPFQx3XyrxPSXSVgz" target="_blank" rel="noopener" class="btn-proto btn-proto-primary">
+        Testar Protótipo Funcional →
+      </a>
+      <a href="documentos/05-prototipacao/SLIDES%20Completo%20-%20Briefing%20a%20Prototipacao%20Pe%20Diabetico.pdf" target="_blank" class="btn-proto btn-proto-outline">
+        Slides Completos (52 p.)
+      </a>
+    </div>
+  </section>
+
   <!-- SEÇÃO DE DOCUMENTOS E NORMAS (RODAPÉ) -->
   <section class="shelf-section">
-    <h3 class="shelf-title">📚 Documentação do Projeto & Normas Oficiais</h3>
+    <h3 class="shelf-title">Documentação do Projeto e Normas Oficiais</h3>
     <div class="shelf-grid">
       <div class="shelf-col">
         <h4>Artefatos do Grupo</h4>
         <ul>
-          <li><a href="documentos/03-definicao/Persona_Camila_Andrade.pdf" target="_blank">Ficha da Persona Camila Andrade (PDF)</a><small>Definição · Usuária da APS</small></li>
-          <li><a href="documentos/03-definicao/SLIDES%20Definicao%20MVP%20Pe%20Diabetico.pdf" target="_blank">Slides: Definição & MVP (PDF)</a><small>Apresentação executiva da etapa</small></li>
-          <li><a href="documentos/03-definicao/NOVO%20MoSCoW%20%E2%80%94%20funcionalidades%20do%20produto.docx">Priorização MoSCoW Oficial (DOCX)</a><small>Consenso das funcionalidades</small></li>
-          <li><a href="documentos/02-imersao/SLIDES%20Pé%20diabético.pdf" target="_blank">Slides: Briefing & Imersão (PDF)</a><small>Apresentação da fase anterior</small></li>
+          <li><a href="documentos/05-prototipacao/SLIDES%20Completo%20-%20Briefing%20a%20Prototipacao%20Pe%20Diabetico.pdf" target="_blank">Slides Completos: Briefing a Prototipação (PDF)</a><small>Apresentação consolidada (52 slides)</small></li>
+          <li><a href="documentos/04-ideacao/Brainwriting%20-%20Ideacao%20Pe%20Diabetico.pdf" target="_blank">Roteiro e Folhas de Brainwriting (PDF)</a><small>Ideação · 3 perguntas e modelo das rodadas</small></li>
+          <li><a href="documentos/03-definicao/Persona_Camila_Andrade.pdf" target="_blank">Ficha da Persona Camila Andrade (PDF)</a><small>Definição · Usuária-chave da APS</small></li>
+          <li><a href="documentos/03-definicao/NOVO%20MoSCoW%20%E2%80%94%20funcionalidades%20do%20produto.docx">Priorização MoSCoW Oficial (DOCX)</a><small>Consenso das funcionalidades do MVP</small></li>
+          <li><a href="documentos/02-imersao/Relatório%20da%20entrevista.docx">Relatório da Entrevista (DOCX)</a><small>Imersão · Enfermeira da APS</small></li>
         </ul>
       </div>
 
@@ -441,11 +548,12 @@
       </div>
 
       <div class="shelf-col">
-        <h4>Diretrizes Clínicas</h4>
+        <h4>Diretrizes Clínicas e Metodologia</h4>
         <ul>
           <li><a href="referencias/diretrizes-clinicas/IWGDF-Guidelines-2023.pdf" target="_blank">IWGDF Guidelines 2023</a><small>Estratificação de risco global</small></li>
           <li><a href="referencias/diretrizes-clinicas/Diagnóstico%20e%20prevenção%20de%20úlceras%20no%20pé%20diabético.pdf" target="_blank">Diretriz Sociedade Brasileira de Diabetes</a><small>SBD 2026 · Algoritmo de prevenção</small></li>
           <li><a href="referencias/disciplina/Desenvolvimento-de-Software-Centrado-no-Usuário.pdf" target="_blank">Livro da Disciplina (UFSC 2025)</a><small>Wazlawick et al. · Metodologia UCD</small></li>
+          <li><a href="https://claude.ai/artifact/GBBPLfPFQx3XyrxPSXSVgz" target="_blank" rel="noopener">Protótipo Funcional do MVP (Web)</a><small>Aplicação interativa com dados fictícios</small></li>
         </ul>
       </div>
     </div>

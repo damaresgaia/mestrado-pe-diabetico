@@ -3,101 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Etapa 5: Prototipação · Instruções da Etapa</title>
+<title>Etapa 5: Prototipação · Avaliação do Pé Diabético no PEC</title>
 <link rel="icon" type="image/svg+xml" href="../../assets/icone-pe-saude.svg">
+<meta name="description" content="Etapa de Prototipação: folha de componentes Bold/PEC, telas de baixa e média fidelidade, tela-chave de decisão clínica e protótipo funcional do MVP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-card: #fbcfe8;
-    --border-color: #9d174d;
-    --ink: #831843;
+    --ink: #1e293b;
+    --ink-soft: #64748b;
+    --border-dark: #1e293b;
+    --rose-bg: #fbcfe8;
+    --rose-deep: #9d174d;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Inter', system-ui, sans-serif; color: #1e293b; line-height: 1.6;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
     background-color: #fbfbfc;
     background-image: 
-      linear-gradient(to right, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
     background-size: 24px 24px;
-    min-height: 100vh; padding: 40px 20px 80px;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
   }
-  .wrap { width: min(860px, 100%); margin: 0 auto; }
-  .top-nav { margin-bottom: 24px; }
+  .wrap { width: min(1100px, 100%); margin: 0 auto; }
+
+  /* Top Nav */
+  .top-nav { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   .btn-back {
     display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    font-size: 14px; font-weight: 700; color: #1e293b; padding: 8px 16px;
-    background: #fff; border: 2px solid #0f172a; border-radius: 999px;
-    box-shadow: 2px 3px 0 #0f172a; transition: all .15s;
+    font-size: 14px; font-weight: 800; color: #0f172a; padding: 8px 16px;
+    background: #fff; border: 2.5px solid var(--border-dark); border-radius: 999px;
+    box-shadow: 2px 3px 0 var(--border-dark); transition: all .15s;
   }
-  .btn-back:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 #0f172a; }
+  .btn-back:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 var(--border-dark); background: #f8fafc; }
 
-  .content-card {
-    background: #fff; border: 3px solid #0f172a; border-radius: 24px; padding: 36px;
-    box-shadow: 6px 8px 0 #0f172a; margin-bottom: 30px;
+  .doc-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-doc {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 12px;
+    font-size: 13px; font-weight: 700; text-decoration: none; background: #fff; color: var(--ink);
+    border: 2px solid var(--border-dark); box-shadow: 2px 2px 0 var(--border-dark); transition: all .15s;
+  }
+  .btn-doc:hover { transform: translate(-1px, -1px); box-shadow: 3px 4px 0 var(--border-dark); }
+  .btn-doc-dark { background: #0f172a; color: #fff; }
+  .btn-doc-dark:hover { background: #1e293b; }
+
+  /* Header Card */
+  .header-card {
+    background: #fff; border: 3px solid var(--border-dark); border-radius: 24px;
+    padding: 32px; box-shadow: 6px 8px 0 var(--border-dark); margin-bottom: 32px;
   }
   .badge-step {
     display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 12px;
     font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
-    background: var(--bg-card); color: var(--border-color); border: 2px solid var(--border-color); margin-bottom: 12px;
+    background: var(--rose-bg); color: var(--rose-deep); border: 2px solid var(--border-dark);
+    box-shadow: 2px 2px 0 var(--border-dark); margin-bottom: 12px;
   }
-  h1 { font-family: 'Outfit', sans-serif; font-size: 34px; letter-spacing: -.02em; margin-bottom: 12px; }
-  .sub { font-size: 16px; color: #64748b; margin-bottom: 24px; }
+  h1 { font-family: 'Outfit', sans-serif; font-size: clamp(30px, 4vw, 42px); font-weight: 900; letter-spacing: -.02em; margin-bottom: 10px; }
+  .lead { font-size: 16px; color: var(--ink-soft); max-width: 860px; }
 
-  .instruction-alert {
-    background: #fdf2f8; border: 2px solid #fbcfe8; border-left: 6px solid #db2777;
-    border-radius: 14px; padding: 18px 20px; font-size: 15px; color: #831843; margin-bottom: 28px;
+  /* 4 Entregas */
+  .deliverables-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 36px; }
+  .deliv-card {
+    background: #fff; border: 2.5px solid var(--border-dark); border-radius: 16px;
+    padding: 18px 14px; box-shadow: 3px 4px 0 var(--border-dark);
+  }
+  .deliv-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .06em; padding: 2px 8px; border-radius: 6px; border: 1.5px solid var(--border-dark);
+    margin-bottom: 8px; background: #fdf2f8; color: var(--rose-deep);
+  }
+  .deliv-card h3 { font-family: 'Outfit'; font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .deliv-card p { font-size: 12.6px; color: var(--ink-soft); line-height: 1.4; }
+
+  /* Section Box */
+  .section-box {
+    background: #fff; border: 3px solid var(--border-dark); border-radius: 24px;
+    padding: 32px; box-shadow: 6px 8px 0 var(--border-dark); margin-bottom: 36px;
+  }
+  h2 { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .sub { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 22px; }
+
+  /* Folha de componentes */
+  .comp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .comp-item {
+    background: #f8fafc; border: 2px solid var(--border-dark); border-radius: 14px;
+    padding: 16px 14px; box-shadow: 2px 3px 0 var(--border-dark);
+  }
+  .comp-item h4 { font-family: 'Outfit'; font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  .comp-item p { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+  .soap-pills { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
+  .soap-p {
+    font-size: 11px; font-weight: 800; color: #fff; padding: 2px 7px; border-radius: 5px;
+    border: 1.5px solid var(--border-dark);
   }
 
-  h2 { font-family: 'Outfit', sans-serif; font-size: 22px; margin: 24px 0 12px; color: #0f172a; }
-  ol { padding-left: 20px; margin-bottom: 24px; }
-  li { margin-bottom: 12px; font-size: 15px; }
-  li strong { color: #0f172a; }
+  /* 5 Telas (Baixa e Média Fidelidade) */
+  .screens-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+  .screen-card {
+    background: #f8fafc; border: 2px solid var(--border-dark); border-radius: 16px;
+    padding: 16px 12px; box-shadow: 2px 3px 0 var(--border-dark);
+  }
+  .screen-num {
+    display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+    border-radius: 50%; background: #0f172a; color: #fff; font-family: 'Outfit'; font-weight: 800;
+    font-size: 13px; margin-bottom: 8px;
+  }
+  .screen-card h4 { font-family: 'Outfit'; font-size: 14.5px; font-weight: 800; margin-bottom: 6px; }
+  .screen-card p { font-size: 12.4px; color: var(--ink-soft); line-height: 1.4; }
 
-  .box-method {
-    background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 16px; padding: 20px; margin-top: 24px;
-    font-size: 14px; color: #475569;
+  .evolution-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .evo-panel {
+    border: 2.5px solid var(--border-dark); border-radius: 16px; padding: 18px 20px;
+    box-shadow: 3px 4px 0 var(--border-dark);
+  }
+  .evo-panel.low { background: #f1f5f9; }
+  .evo-panel.mid { background: #e0f2fe; }
+  .evo-panel h4 { font-family: 'Outfit'; font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .evo-panel ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: #334155; }
+  .evo-panel li { padding-left: 14px; position: relative; }
+  .evo-panel li::before { content: "-"; position: absolute; left: 0; font-weight: 800; }
+
+  /* Tela-chave */
+  .key-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: stretch; }
+  .key-mock {
+    background: #f8fafc; border: 2.5px solid var(--border-dark); border-radius: 18px;
+    padding: 20px; box-shadow: 4px 5px 0 var(--border-dark);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .mock-bar {
+    background: #0369a1; color: #fff; border-radius: 10px; padding: 8px 12px;
+    font-size: 12px; font-weight: 700; display: flex; justify-content: space-between;
+  }
+  .mock-risk-box {
+    background: #fff7ed; border: 2px solid #ea580c; border-radius: 12px; padding: 14px;
+    display: grid; grid-template-columns: 160px 1fr; gap: 14px; align-items: center;
+  }
+  .mock-risk-box .lvl { font-family: 'Outfit'; font-size: 20px; font-weight: 900; color: #9a3412; }
+  .mock-risk-box .meta { font-size: 11.5px; color: #7c2d12; }
+  .mock-risk-box ul { list-style: none; font-size: 12.5px; color: #334155; display: grid; gap: 4px; }
+  .mock-decision {
+    background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
+  }
+  .mock-decision strong { display: block; font-size: 12.5px; margin-bottom: 8px; }
+  .mock-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mbtn {
+    padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid #0369a1;
+  }
+  .mbtn-fill { background: #0369a1; color: #fff; }
+  .mbtn-out { background: #fff; color: #0369a1; }
+
+  .key-rules { display: grid; gap: 12px; }
+  .rule-card {
+    background: #f8fafc; border: 2px solid var(--border-dark); border-radius: 14px;
+    padding: 14px 16px; box-shadow: 2px 3px 0 var(--border-dark);
+  }
+  .rule-card h4 { font-family: 'Outfit'; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .rule-card p { font-size: 13px; color: var(--ink-soft); }
+  .quote-dark {
+    background: #0f172a; color: #fff; border: 2.5px solid var(--border-dark); border-radius: 14px;
+    padding: 14px 16px; font-style: italic; font-size: 13.5px;
+  }
+  .quote-dark span { display: block; font-style: normal; font-size: 11.5px; color: #94a3b8; margin-top: 6px; }
+
+  /* Escala IWGDF 2023 */
+  .risk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .risk-card {
+    border: 2.5px solid var(--border-dark); border-radius: 16px; padding: 18px 14px;
+    box-shadow: 3px 4px 0 var(--border-dark);
+  }
+  .r0 { background: #dcfce7; }
+  .r1 { background: #fef9c3; }
+  .r2 { background: #ffedd5; }
+  .r3 { background: #fee2e2; }
+  .risk-num {
+    display: inline-block; font-family: 'Outfit'; font-size: 12px; font-weight: 800;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: #fff;
+    border: 1.5px solid var(--border-dark); margin-bottom: 8px;
+  }
+  .risk-card h4 { font-family: 'Outfit'; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+  .risk-card p { font-size: 12.8px; color: #334155; margin-bottom: 10px; line-height: 1.4; }
+  .risk-return { font-size: 12px; font-weight: 800; color: #0f172a; border-top: 1.5px dashed rgba(15,23,42,0.25); padding-top: 8px; }
+
+  .urgency-note {
+    background: #fef2f2; border: 2px solid #dc2626; border-left: 6px solid #dc2626;
+    border-radius: 12px; padding: 14px 18px; font-size: 13.8px; color: #7f1d1d;
+  }
+
+  /* Bloco Protótipo Funcional */
+  .mvp-live-box {
+    background: #0f172a; color: #fff; border: 3px solid var(--border-dark); border-radius: 24px;
+    padding: 32px; box-shadow: 6px 8px 0 rgba(15,23,42,0.3); margin-bottom: 36px;
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+  }
+  .mvp-live-box h2 { color: #fff; margin-bottom: 8px; }
+  .mvp-live-box p { color: #cbd5e1; font-size: 14.5px; margin-bottom: 16px; }
+  .check-list { list-style: none; display: grid; gap: 8px; font-size: 13.5px; color: #e2e8f0; margin-bottom: 14px; }
+  .check-list li { padding-left: 18px; position: relative; }
+  .check-list li::before { content: "✓"; position: absolute; left: 0; color: #4ade80; font-weight: 900; }
+
+  .mvp-cta-panel {
+    background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.2); border-radius: 18px;
+    padding: 22px; text-align: center;
+  }
+  .mvp-cta-panel small { display: block; color: #94a3b8; font-size: 12px; margin-top: 10px; }
+  .btn-live {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    padding: 14px 18px; border-radius: 12px; background: #fbcfe8; color: #0f172a;
+    font-weight: 800; font-size: 14.5px; text-decoration: none; border: 2px solid #fff;
+    transition: transform .15s;
+  }
+  .btn-live:hover { transform: translateY(-2px); background: #f9a8d4; }
+
+  footer {
+    text-align: center; font-size: 13px; color: var(--ink-soft); padding-top: 24px;
+    border-top: 2px solid rgba(0,0,0,0.06); margin-top: 40px;
+  }
+
+  @media (max-width: 960px) {
+    .deliverables-grid, .comp-grid, .screens-grid, .evolution-row, .key-layout, .risk-grid, .mvp-live-box { grid-template-columns: 1fr; }
+    .mock-risk-box { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
+
 <div class="wrap">
-  <div class="top-nav">
+  <nav class="top-nav">
     <a href="../../index.html" class="btn-back">← Voltar para a Linha do Tempo</a>
+    <div class="doc-links">
+      <a href="../04-ideacao/index.html" class="btn-doc">← Etapa Anterior: Ideação</a>
+      <a href="../../documentos/05-prototipacao/SLIDES%20Completo%20-%20Briefing%20a%20Prototipacao%20Pe%20Diabetico.pdf" class="btn-doc" target="_blank">Slides Completos (PDF)</a>
+      <a href="https://claude.ai/artifact/GBBPLfPFQx3XyrxPSXSVgz" target="_blank" rel="noopener" class="btn-doc btn-doc-dark">Abrir Protótipo Funcional →</a>
+    </div>
+  </nav>
+
+  <header class="header-card">
+    <span class="badge-step">Etapa 5 · Entrega Atual</span>
+    <h1>Prototipação: da Folha de Componentes ao MVP Funcional</h1>
+    <p class="lead">Transformar as ideias da Ideação em telas concretas e testáveis no padrão do PEC e-SUS APS. Cada nível de fidelidade responde a uma pergunta: quais peças usamos, em que ordem as telas aparecem, como fica no PEC e se a regra de risco funciona.</p>
+  </header>
+
+  <!-- 4 ENTREGAS -->
+  <div class="deliverables-grid">
+    <div class="deliv-card">
+      <span class="deliv-tag">01 · Base Visual</span>
+      <h3>Folha de componentes</h3>
+      <p>Cores, tipografia IBM Plex Sans (Bold/PEC), botões, campos, desenho do pé e escala de risco.</p>
+    </div>
+    <div class="deliv-card">
+      <span class="deliv-tag">02 · Estrutura</span>
+      <h3>Baixa fidelidade</h3>
+      <p>Cinco telas em cinza seguindo o fluxo do Crazy 8 sem distração de cor.</p>
+    </div>
+    <div class="deliv-card">
+      <span class="deliv-tag">03 · Aparência</span>
+      <h3>Média fidelidade</h3>
+      <p>As mesmas cinco telas com a identidade visual do PEC, clicáveis entre si.</p>
+    </div>
+    <div class="deliv-card">
+      <span class="deliv-tag">04 · MVP</span>
+      <h3>Protótipo funcional</h3>
+      <p>Sistema que roda no navegador e calcula o risco IWGDF 2023 de verdade.</p>
+    </div>
   </div>
 
-  <article class="content-card">
-    <span class="badge-step">Etapa 5 · Planejada</span>
-    <h1>Etapa de Prototipação de Alta Fidelidade</h1>
-    <p class="sub">Construção do protótipo interativo e navegável (Wazlawick et al., 2025, Capítulo 8).</p>
+  <!-- 1. FOLHA DE COMPONENTES -->
+  <section class="section-box">
+    <h2>1. Folha de componentes: as peças do formulário</h2>
+    <p class="sub">Baseada no Design System Bold e na fonte IBM Plex Sans utilizados no Prontuário Eletrônico do Cidadão (PEC e-SUS APS), mantendo coerência visual com os formulários existentes.</p>
 
-    <div class="instruction-alert">
-      📌 <strong>Instruções para o Grupo:</strong> Aqui daremos vida visual ao MVP definido no MoSCoW. O objetivo é montar telas navegáveis que reproduzam fielmente o visual e a interação do PEC e-SUS APS.
+    <div class="comp-grid">
+      <div class="comp-item">
+        <h4>Cores e escala de risco</h4>
+        <p>Verde, âmbar, laranja e vermelho para diferenciar visualmente os riscos 0, 1, 2 e 3.</p>
+      </div>
+      <div class="comp-item">
+        <h4>Blocos SOAP e botões</h4>
+        <p>Mesmas cores e posições do atendimento individual no PEC, com botão de entrada padrão IVCF-20.</p>
+        <div class="soap-pills">
+          <span class="soap-p" style="background:#7c3aed;">S</span>
+          <span class="soap-p" style="background:#0284c7;">O</span>
+          <span class="soap-p" style="background:#ea580c;">A</span>
+          <span class="soap-p" style="background:#16a34a;">P</span>
+        </div>
+      </div>
+      <div class="comp-item">
+        <h4>Campos de resposta</h4>
+        <p>Seletores rápidos Sim/Não, alternador Pé direito / Pé esquerdo, tipo de teste e data de retorno.</p>
+      </div>
+      <div class="comp-item">
+        <h4>Desenho do pé</h4>
+        <p>Vista lateral (perna, tornozelo, calcanhar) e vista plantar interativa para marcar o local dos achados.</p>
+      </div>
+      <div class="comp-item">
+        <h4>Cartão lateral</h4>
+        <p>Cartão "Acompanhamento do pé diabético" na coluna esquerda com dois estados: pendente ou já avaliado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 & 3. BAIXA E MÉDIA FIDELIDADE -->
+  <section class="section-box">
+    <h2>2. Evolução das 5 telas: baixa e média fidelidade</h2>
+    <p class="sub">O fluxo consolidado no Crazy 8 foi validado em cinco telas sequenciais, evoluindo do wireframe em tons de cinza para o visual navegável do PEC.</p>
+
+    <div class="screens-grid">
+      <div class="screen-card">
+        <div class="screen-num">1</div>
+        <h4>Entrada no atendimento</h4>
+        <p>Cartão lateral indicando avaliação pendente e botão "Pé diabético" no bloco Objetivo (ao lado do IVCF-20).</p>
+      </div>
+      <div class="screen-card">
+        <div class="screen-num">2</div>
+        <h4>Exame dos pés</h4>
+        <p>Campos clicáveis separados por pé direito e esquerdo (inspeção, sensibilidade, pulsos, deformidades e histórico).</p>
+      </div>
+      <div class="screen-card">
+        <div class="screen-num">3</div>
+        <h4>Risco sugerido</h4>
+        <p>Exibição da categoria IWGDF 0 a 3 com justificativa automática e botões para confirmar ou alterar.</p>
+      </div>
+      <div class="screen-card">
+        <div class="screen-num">4</div>
+        <h4>Conduta e retorno</h4>
+        <p>Intervalo sugerido pelo PCDT DM2, agendamento, encaminhamento em casos graves e orientações ao paciente.</p>
+      </div>
+      <div class="screen-card">
+        <div class="screen-num">5</div>
+        <h4>Confirmação no SOAP</h4>
+        <p>Resumo estruturado gravado no Objetivo, procedimento SIGTAP 03.01.04.009-5 no Plano e cartão lateral atualizado.</p>
+      </div>
     </div>
 
-    <h2>Roteiro do que devemos produzir:</h2>
-    <ol>
-      <li><strong>Adesão ao Design System do e-SUS APS:</strong>
-        Utilizar as cores padrão (azul SUS, cinzas neutros), tipografia oficial, tamanhos de botões e espaçamentos dos formulários estruturados já existentes no PEC (como o de hanseníase).
-      </li>
-      <li><strong>Simulação Interativa dos 4 Passos do MVP:</strong>
-        • <em>Passo 1:</em> O usuário clica nos achados por pé (pele, vascular e sensibilidade).<br>
-        • <em>Passo 2:</em> O sistema calcula dinamicamente o risco IWGDF (graus 0 a 3) e exibe o texto explicativo da regra.<br>
-        • <em>Passo 3:</em> O profissional clica para confirmar ou ajustar a categoria.<br>
-        • <em>Passo 4:</em> O sistema simula o lançamento automático do procedimento SIGTAP 03.01.04.009-5 na lista do atendimento.
-      </li>
-      <li><strong>Cenários Clínicos para Teste:</strong>
-        Preparar pelo menos dois casos de uso simulados no protótipo: um paciente de Risco Baixo (Grau 0) e um paciente de Risco Alto (Grau 2 ou 3 com deformidade e perda de sensibilidade).
-      </li>
-    </ol>
-
-    <div class="box-method">
-      📖 <strong>Referência Metodológica:</strong> Livro <em>Desenvolvimento de Software Centrado no Usuário</em>, Capítulo 8 (Prototipação) e Seção 8.4 (Protótipos de Alta Fidelidade no Figma).
+    <div class="evolution-row">
+      <div class="evo-panel low">
+        <h4>Baixa fidelidade: origem e ajustes clínicos</h4>
+        <ul>
+          <li>Derivada diretamente do fluxo do Crazy 8 e das ideias mais votadas no Brainwriting.</li>
+          <li><strong>Ajustes da Jennifer (especialista de domínio):</strong> botão posicionado no bloco Objetivo (como o IVCF-20 já conhecido no PEC) e campo de observações opcionais movido apenas para o final do formulário.</li>
+        </ul>
+      </div>
+      <div class="evo-panel mid">
+        <h4>Média fidelidade: aparência real e navegação</h4>
+        <ul>
+          <li>Aplica a barra azul superior do e-SUS APS, cores oficiais do SOAP e tipografia Bold.</li>
+          <li>Protótipo clicável entre todas as cinco telas, reproduzindo a sequência completa de um atendimento individual na UBS.</li>
+        </ul>
+      </div>
     </div>
-  </article>
+  </section>
+
+  <!-- 4. A TELA-CHAVE -->
+  <section class="section-box">
+    <h2>3. A tela-chave: o sistema sugere, a profissional decide</h2>
+    <p class="sub">Resposta direta ao principal achado da entrevista (Pergunta 13): preservar o julgamento clínico da enfermeira ao mesmo tempo em que o sistema automatiza a regra do IWGDF.</p>
+
+    <div class="key-layout">
+      <div class="key-mock">
+        <div class="mock-bar">
+          <span>SAÚDE e-SUS · Atenção Primária</span>
+          <span>Passo 2 de 3 · Classificação de risco</span>
+        </div>
+        <div class="mock-risk-box">
+          <div>
+            <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#9a3412;">Risco sugerido</div>
+            <div class="lvl">2 · Moderado</div>
+            <div class="meta">Reavaliar a cada 3 a 6 meses</div>
+          </div>
+          <ul>
+            <li><strong>Por que esse risco:</strong></li>
+            <li>• Perda de sensibilidade protetora — pé esquerdo (monofilamento)</li>
+            <li>• Deformidade: dedo em garra — pé direito</li>
+            <li style="font-size:11.5px; color:#64748b;">Regra IWGDF: perda de sensibilidade + deformidade = categoria 2</li>
+          </ul>
+        </div>
+        <div class="mock-decision">
+          <strong>A decisão é da profissional</strong>
+          <div class="mock-btns">
+            <span class="mbtn mbtn-fill">Confirmo o risco 2</span>
+            <span class="mbtn mbtn-out">Alterar categoria (justificativa obrigatória)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-rules">
+        <div class="rule-card">
+          <h4>1. Risco sugerido com o motivo por extenso</h4>
+          <p>O formulário exibe exatamente quais achados clínicos levaram à categoria calculada.</p>
+        </div>
+        <div class="rule-card">
+          <h4>2. Confirmar ou alterar</h4>
+          <p>A classificação automática apoia a decisão, mas a palavra final gravada no PEC é sempre da profissional.</p>
+        </div>
+        <div class="rule-card">
+          <h4>3. Justificativa obrigatória ao alterar</h4>
+          <p>Caso a clínica decida alterar o grau sugerido, o campo de justificativa é obrigatório e fica registrado no prontuário.</p>
+        </div>
+        <div class="quote-dark">
+          "Se a classificação do sistema fosse parecida com a minha, eu confiaria."
+          <span>Entrevista com usuária do PEC · Pergunta 13</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMO O SISTEMA CALCULA O RISCO -->
+  <section class="section-box">
+    <h2>4. Motor de cálculo: IWGDF 2023 e intervalos do PCDT DM2</h2>
+    <p class="sub">Regra clínica programada no protótipo funcional, considerando sempre o pior pé avaliado para definir o risco geral do paciente.</p>
+
+    <div class="risk-grid">
+      <div class="risk-card r0">
+        <span class="risk-num">Risco 0</span>
+        <h4>Muito baixo</h4>
+        <p>Sem perda de sensibilidade protetora e sem doença arterial periférica.</p>
+        <div class="risk-return">Reavaliação (PCDT): 1 vez por ano</div>
+      </div>
+      <div class="risk-card r1">
+        <span class="risk-num">Risco 1</span>
+        <h4>Baixo</h4>
+        <p>Perda de sensibilidade protetora OU doença arterial periférica.</p>
+        <div class="risk-return">Reavaliação (PCDT): a cada 6–12 meses</div>
+      </div>
+      <div class="risk-card r2">
+        <span class="risk-num">Risco 2</span>
+        <h4>Moderado</h4>
+        <p>Sensibilidade + doença arterial, ou uma delas combinada com deformidade.</p>
+        <div class="risk-return">Reavaliação (PCDT): a cada 3–6 meses</div>
+      </div>
+      <div class="risk-card r3">
+        <span class="risk-num">Risco 3</span>
+        <h4>Alto</h4>
+        <p>Sensibilidade ou doença arterial + úlcera prévia, amputação ou diálise (DRT).</p>
+        <div class="risk-return">Reavaliação (PCDT): a cada 1–3 meses</div>
+      </div>
+    </div>
+
+    <div class="urgency-note">
+      <strong>Alerta de urgência imediata:</strong> na presença de úlcera ativa ou sinais de infecção, o sistema destaca alerta para encaminhamento no mesmo dia.
+    </div>
+  </section>
+
+  <!-- 6. PROTÓTIPO FUNCIONAL -->
+  <section class="mvp-live-box">
+    <div>
+      <h2>5. Protótipo funcional: o MVP rodando no navegador</h2>
+      <p>Aplicação interativa construída para demonstração e testes, incluindo modo de demonstração com casos prontos (Risco 0 a 3 e Úlcera ativa).</p>
+      <ul class="check-list">
+        <li><strong>Must have:</strong> exame estruturado por pé com campos obrigatórios e vista plantar interativa.</li>
+        <li><strong>Must have:</strong> risco IWGDF 2023 calculado em tempo real com justificativa clínica.</li>
+        <li><strong>Must have:</strong> confirmação ou alteração pela profissional com justificativa obrigatória.</li>
+        <li><strong>Must have:</strong> lançamento automático do SIGTAP 03.01.04.009-5 apenas com exame completo.</li>
+        <li><strong>Should have incluídos:</strong> data de retorno sugerida, alerta de urgência e aviso do teste de Ipswich (IpTT).</li>
+      </ul>
+    </div>
+    <div class="mvp-cta-panel">
+      <a href="https://claude.ai/artifact/GBBPLfPFQx3XyrxPSXSVgz" target="_blank" rel="noopener" class="btn-live">
+        Acessar Protótipo Funcional →
+      </a>
+      <small>Protótipo acadêmico com dados fictícios · UFSC 2026</small>
+    </div>
+  </section>
+
+  <footer>
+    Universidade Federal de Santa Catarina · Mestrado Profissional em Informática em Saúde · 2026
+  </footer>
 </div>
+
 </body>
 </html>
-
