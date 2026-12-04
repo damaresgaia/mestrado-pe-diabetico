@@ -27,14 +27,15 @@
     min-height: 100vh; padding: 40px 20px 80px;
   }
   .wrap { width: min(860px, 100%); margin: 0 auto; }
-  .top-nav { margin-bottom: 24px; }
-  .btn-back {
+  .top-nav { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .btn-back, .btn-next {
     display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    font-size: 14px; font-weight: 700; color: #1e293b; padding: 8px 16px;
-    background: #fff; border: 2px solid #0f172a; border-radius: 999px;
+    font-size: 14px; font-weight: 800; color: #0f172a; padding: 8px 16px;
+    background: #fff; border: 2.5px solid #0f172a; border-radius: 999px;
     box-shadow: 2px 3px 0 #0f172a; transition: all .15s;
   }
-  .btn-back:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 #0f172a; }
+  .btn-next { background: #a5f3fc; }
+  .btn-back:hover, .btn-next:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 #0f172a; }
 
   .content-card {
     background: #fff; border: 3px solid #0f172a; border-radius: 24px; padding: 36px;
@@ -86,6 +87,7 @@
 <div class="wrap">
   <div class="top-nav">
     <a href="../../index.html" class="btn-back">← Voltar para a Linha do Tempo</a>
+    <a href="../02-imersao/index.html" class="btn-next">Próxima: Etapa 2 (Imersão) →</a>
   </div>
 
   <article class="content-card">

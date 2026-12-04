@@ -36,14 +36,16 @@
   .wrap { width: min(1080px, 100%); margin: 0 auto; }
 
   /* Top Nav */
-  .top-nav { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; }
-  .btn-back {
+  .top-nav { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .btn-back, .btn-next {
     display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
     font-size: 14px; font-weight: 800; color: #0f172a; padding: 8px 16px;
     background: #fff; border: 2.5px solid var(--border-dark); border-radius: 999px;
     box-shadow: 2px 3px 0 var(--border-dark); transition: all .15s;
   }
-  .btn-back:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 var(--border-dark); background: #f8fafc; }
+  .btn-next { background: #bbf7d0; }
+  .btn-back:hover, .btn-next:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px 0 var(--border-dark); }
+  .btn-back:hover { background: #f8fafc; }
 
   .badge-step {
     display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 12px;
@@ -179,7 +181,7 @@
 <div class="wrap">
   <nav class="top-nav">
     <a href="../../index.html" class="btn-back">← Voltar para a Linha do Tempo</a>
-    <span style="font-size: 13px; font-weight: 700; color: var(--ink-soft);">Etapa 2 · Imersão (Desk Research)</span>
+    <a href="../03-definicao/index.html" class="btn-next">Próxima: Etapa 3 (Definição) →</a>
   </nav>
 
   <header class="hero-card">
