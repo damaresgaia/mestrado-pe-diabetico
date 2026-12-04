@@ -64,6 +64,22 @@
     box-shadow: 2px 2px 0 #0f172a;
   }
   .docs-box a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #0f172a; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .photo-card {
+    background: #fff; border: 2.5px solid #0f172a; border-radius: 16px; overflow: hidden;
+    box-shadow: 3px 4px 0 #0f172a; cursor: zoom-in; transition: transform .15s;
+  }
+  .photo-card:hover { transform: translateY(-2px); }
+  .photo-card img { width: 100%; height: 180px; object-fit: cover; display: block; border-bottom: 2px solid #0f172a; }
+  .photo-card figcaption { padding: 10px 12px; font-size: 12.5px; color: #334155; font-weight: 600; line-height: 1.35; }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.88); display: none;
+    align-items: center; justify-content: center; padding: 24px; z-index: 999; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 12px; border: 3px solid #fff; background: #fff; }
+  @media (max-width: 720px) { .gallery-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -86,6 +102,23 @@
       <li><strong>Construção da Matriz CSD (1ª Versão):</strong> Primeiro mapeamento coletivo das Certezas, Suposições e Dúvidas para direcionar a imersão.</li>
     </ul>
 
+    <h2>Evidências do trabalho em equipe</h2>
+    <p>Reuniões curtas e seguidas com toda a equipe durante o briefing, o alinhamento e a construção da Matriz CSD no Miro (clique na imagem para ampliar):</p>
+    <div class="gallery-grid">
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/01-briefing/reuniao-equipe-1.jpg" alt="Reunião da equipe no Google Meet em 24/10" loading="lazy">
+        <figcaption>Reunião de alinhamento e desk research (Karen, Damares e Jennifer)</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/01-briefing/reuniao-equipe-2.jpg" alt="Construção colaborativa da Matriz CSD no Miro" loading="lazy">
+        <figcaption>Construção coletiva da Matriz CSD no Miro em chamada com a equipe</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/01-briefing/reuniao-equipe-3.jpg" alt="Reunião da equipe no Google Meet em 05/11" loading="lazy">
+        <figcaption>Reunião de revisão de materiais e PEC (Karen, Willy e Jennifer)</figcaption>
+      </figure>
+    </div>
+
     <div class="docs-box">
       <h3>Artefatos Oficiais Desta Etapa:</h3>
       <a href="../../documentos/01-briefing/Briefing%20-%20Alinhamento%20com%20o%20gerente.docx">
@@ -103,6 +136,16 @@
     </div>
   </article>
 </div>
+<div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt=""></div>
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.photo-card img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('open'));
+</script>
 </body>
 </html>
 

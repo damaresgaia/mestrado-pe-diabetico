@@ -144,10 +144,29 @@
     border-top: 2px solid rgba(0,0,0,0.06); margin-top: 40px;
   }
 
+  /* Galeria de Evidências */
+  .ev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .ev-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .photo-card {
+    background: #f8fafc; border: 2.5px solid var(--border-dark); border-radius: 16px; overflow: hidden;
+    box-shadow: 3px 4px 0 var(--border-dark); cursor: zoom-in; transition: transform .15s;
+    display: flex; flex-direction: column;
+  }
+  .photo-card:hover { transform: translateY(-2px); }
+  .photo-card img { width: 100%; height: 220px; object-fit: contain; background: #fff; display: block; border-bottom: 2px solid var(--border-dark); padding: 6px; }
+  .photo-card.cover img { object-fit: cover; padding: 0; }
+  .photo-card figcaption { padding: 12px 14px; font-size: 12.8px; color: #334155; font-weight: 600; line-height: 1.4; }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.88); display: none;
+    align-items: center; justify-content: center; padding: 24px; z-index: 999; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 12px; border: 3px solid #fff; background: #fff; }
+
   @media (max-width: 900px) {
     .hero-card { grid-template-columns: 1fr; }
     .steps-grid { grid-template-columns: repeat(2, 1fr); }
-    .sources-grid { grid-template-columns: 1fr; }
+    .sources-grid, .ev-grid, .ev-grid-3 { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .steps-grid, .quads-grid { grid-template-columns: 1fr; }
@@ -250,6 +269,36 @@
     </div>
   </section>
 
+  <!-- EVIDÊNCIAS DA IMERSÃO -->
+  <section class="section-box" id="evidencias">
+    <h2>Evidências da imersão: entrevista, PEC atual e benchmarking</h2>
+    <p class="sub">Registros visuais levantados na entrevista com a usuária do PEC e na análise comparativa de similares (clique em qualquer imagem para ampliar):</p>
+    <div class="ev-grid">
+      <figure class="photo-card cover">
+        <img src="../../assets/evidencias/02-imersao/entrevista-enfermeira.jpg" alt="Registro da entrevista semiestruturada com enfermeira da APS" loading="lazy">
+        <figcaption>Entrevista semiestruturada com enfermeira da APS sobre a rotina real do exame dos pés no PEC</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/02-imersao/benchmark-d2.jpg" alt="Telas do aplicativo D2 analisado no benchmarking" loading="lazy">
+        <figcaption>Benchmarking nacional: telas do aplicativo D2 (Santana et al., 2025), fora do prontuário oficial</figcaption>
+      </figure>
+    </div>
+    <div class="ev-grid-3">
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/02-imersao/pec-membros-inferiores.jpg" alt="Campo Membros inferiores em texto livre de 250 caracteres no PEC" loading="lazy">
+        <figcaption>PEC atual (Exame físico): apenas texto livre de 250 caracteres por perna</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/02-imersao/pec-acompanhamento-c4.jpg" alt="Acompanhamento do diabetes mostrando apenas o código SIGTAP 0301040095" loading="lazy">
+        <figcaption>PEC atual (Acompanhamento): exibe apenas o lançamento do código 0301040095, sem risco</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/02-imersao/pec-listas-tematicas.jpg" alt="Listas Temáticas com filtro de Diabetes no PEC e-SUS APS" loading="lazy">
+        <figcaption>PEC atual (Listas temáticas): filtro de diabetes sem visibilidade da estratificação de risco</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- FONTES MAPEADAS -->
   <section class="section-box" id="fontes">
     <h2>Fontes mapeadas</h2>
@@ -293,6 +342,16 @@
   const preview = document.getElementById('previa-radar');
   const fit = () => preview.style.setProperty('--s', Math.min(preview.clientWidth / 1220, preview.clientHeight / 1240));
   new ResizeObserver(fit).observe(preview);
+</script>
+<div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt=""></div>
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.photo-card img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('open'));
 </script>
 </body>
 </html>

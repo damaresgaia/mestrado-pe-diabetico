@@ -211,8 +211,29 @@
     border-top: 2px solid rgba(0,0,0,0.06); margin-top: 40px;
   }
 
+  /* Galeria Mapa de Empatia e Canvas */
+  .artifacts-box {
+    background: #fff; border: 3px solid var(--border-dark); border-radius: 24px; padding: 28px;
+    margin-bottom: 36px; box-shadow: 6px 8px 0 var(--border-dark);
+  }
+  .artifacts-box h2 { font-family: 'Outfit'; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .artifacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+  .photo-card {
+    background: #f8fafc; border: 2.5px solid var(--border-dark); border-radius: 16px; overflow: hidden;
+    box-shadow: 3px 4px 0 var(--border-dark); cursor: zoom-in; transition: transform .15s;
+  }
+  .photo-card:hover { transform: translateY(-2px); }
+  .photo-card img { width: 100%; height: 340px; object-fit: contain; background: #fff; display: block; border-bottom: 2px solid var(--border-dark); padding: 8px; }
+  .photo-card figcaption { padding: 12px 14px; font-size: 13px; color: #334155; font-weight: 600; line-height: 1.4; }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.88); display: none;
+    align-items: center; justify-content: center; padding: 24px; z-index: 999; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 12px; border: 3px solid #fff; background: #fff; }
+
   @media(max-width: 860px) {
-    .tools-flow, .steps-row, .moscow-grid, .persona-box, .csd-grid { grid-template-columns: 1fr; }
+    .tools-flow, .steps-row, .moscow-grid, .persona-box, .csd-grid, .artifacts-grid { grid-template-columns: 1fr; }
     .p-grid { grid-template-columns: 1fr; }
   }
 </style>
@@ -297,6 +318,22 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- MAPA DE EMPATIA E CANVAS DE PROPOSTA DE VALOR -->
+  <section class="artifacts-box">
+    <h2>Mapa de Empatia e Canvas de Proposta de Valor</h2>
+    <p style="color: var(--ink-soft); font-size: 14.5px;">Artefatos visuais construídos pela equipe a partir da Persona Camila Andrade (clique na imagem para ampliar):</p>
+    <div class="artifacts-grid">
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/03-definicao/mapa-empatia.jpg" alt="Mapa de Empatia construído pela equipe no Miro" loading="lazy">
+        <figcaption>Mapa de Empatia: o que a enfermeira pensa, sente, vê, ouve, fala e faz durante o exame dos pés</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/03-definicao/canvas-proposta-valor.jpg" alt="Canvas de Proposta de Valor ligando dores a analgésicos" loading="lazy">
+        <figcaption>Canvas de Proposta de Valor (Strategyzer): encaixe entre cada dor da consulta e os analgésicos do MVP</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -502,6 +539,15 @@
     Universidade Federal de Santa Catarina · Mestrado Profissional em Informática em Saúde · 2026
   </footer>
 </div>
-
+<div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt=""></div>
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.photo-card img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('open'));
+</script>
 </body>
 </html>

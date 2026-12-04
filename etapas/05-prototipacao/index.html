@@ -226,8 +226,31 @@
     border-top: 2px solid rgba(0,0,0,0.06); margin-top: 40px;
   }
 
+  /* Galerias de Telas da Prototipação */
+  .sub-gallery-title { font-family: 'Outfit'; font-size: 16px; font-weight: 800; margin: 22px 0 12px; color: #0f172a; }
+  .proto-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+  .func-screens { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; grid-column: 1 / -1; }
+  .photo-card {
+    background: #fff; border: 2.5px solid var(--border-dark); border-radius: 14px; overflow: hidden;
+    box-shadow: 3px 4px 0 var(--border-dark); cursor: zoom-in; transition: transform .15s;
+    display: flex; flex-direction: column;
+  }
+  .photo-card:hover { transform: translateY(-2px); }
+  .photo-card img { width: 100%; height: 150px; object-fit: contain; background: #fff; display: block; border-bottom: 2px solid var(--border-dark); padding: 4px; }
+  .photo-card.tall img { height: 420px; padding: 8px; }
+  .photo-card.wide img { height: 280px; padding: 6px; }
+  .photo-card figcaption { padding: 8px 10px; font-size: 12px; color: #334155; font-weight: 600; line-height: 1.35; background: #f8fafc; }
+  .comp-layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 22px; align-items: start; }
+  .comp-stack { display: grid; gap: 12px; }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.88); display: none;
+    align-items: center; justify-content: center; padding: 24px; z-index: 999; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; border: 3px solid #fff; background: #fff; }
+
   @media (max-width: 960px) {
-    .deliverables-grid, .comp-grid, .screens-grid, .evolution-row, .key-layout, .risk-grid, .mvp-live-box { grid-template-columns: 1fr; }
+    .deliverables-grid, .comp-grid, .comp-layout, .screens-grid, .proto-strip, .evolution-row, .key-layout, .risk-grid, .mvp-live-box, .func-screens { grid-template-columns: 1fr; }
     .mock-risk-box { grid-template-columns: 1fr; }
   }
 </style>
@@ -277,34 +300,40 @@
   <!-- 1. FOLHA DE COMPONENTES -->
   <section class="section-box">
     <h2>1. Folha de componentes: as peças do formulário</h2>
-    <p class="sub">Baseada no Design System Bold e na fonte IBM Plex Sans utilizados no Prontuário Eletrônico do Cidadão (PEC e-SUS APS), mantendo coerência visual com os formulários existentes.</p>
+    <p class="sub">Baseada no Design System Bold e na fonte IBM Plex Sans utilizados no Prontuário Eletrônico do Cidadão (PEC e-SUS APS). Clique na folha para ampliar:</p>
 
-    <div class="comp-grid">
-      <div class="comp-item">
-        <h4>Cores e escala de risco</h4>
-        <p>Verde, âmbar, laranja e vermelho para diferenciar visualmente os riscos 0, 1, 2 e 3.</p>
-      </div>
-      <div class="comp-item">
-        <h4>Blocos SOAP e botões</h4>
-        <p>Mesmas cores e posições do atendimento individual no PEC, com botão de entrada padrão IVCF-20.</p>
-        <div class="soap-pills">
-          <span class="soap-p" style="background:#7c3aed;">S</span>
-          <span class="soap-p" style="background:#0284c7;">O</span>
-          <span class="soap-p" style="background:#ea580c;">A</span>
-          <span class="soap-p" style="background:#16a34a;">P</span>
+    <div class="comp-layout">
+      <figure class="photo-card tall">
+        <img src="../../assets/evidencias/05-prototipacao/folha-componentes.jpg" alt="Folha de componentes do formulário do pé diabético no padrão Bold do PEC" loading="lazy">
+        <figcaption>Folha de componentes completa: paleta, escala IWGDF, blocos SOAP, campos, vista plantar e cartão lateral</figcaption>
+      </figure>
+      <div class="comp-stack">
+        <div class="comp-item">
+          <h4>Cores e escala de risco</h4>
+          <p>Verde, âmbar, laranja e vermelho para diferenciar visualmente os riscos 0, 1, 2 e 3.</p>
         </div>
-      </div>
-      <div class="comp-item">
-        <h4>Campos de resposta</h4>
-        <p>Seletores rápidos Sim/Não, alternador Pé direito / Pé esquerdo, tipo de teste e data de retorno.</p>
-      </div>
-      <div class="comp-item">
-        <h4>Desenho do pé</h4>
-        <p>Vista lateral (perna, tornozelo, calcanhar) e vista plantar interativa para marcar o local dos achados.</p>
-      </div>
-      <div class="comp-item">
-        <h4>Cartão lateral</h4>
-        <p>Cartão "Acompanhamento do pé diabético" na coluna esquerda com dois estados: pendente ou já avaliado.</p>
+        <div class="comp-item">
+          <h4>Blocos SOAP e botões</h4>
+          <p>Mesmas cores e posições do atendimento individual no PEC, com botão de entrada padrão IVCF-20.</p>
+          <div class="soap-pills">
+            <span class="soap-p" style="background:#7c3aed;">S</span>
+            <span class="soap-p" style="background:#0284c7;">O</span>
+            <span class="soap-p" style="background:#ea580c;">A</span>
+            <span class="soap-p" style="background:#16a34a;">P</span>
+          </div>
+        </div>
+        <div class="comp-item">
+          <h4>Campos de resposta</h4>
+          <p>Seletores rápidos Sim/Não, alternador Pé direito / Pé esquerdo, tipo de teste e data de retorno.</p>
+        </div>
+        <div class="comp-item">
+          <h4>Desenho do pé</h4>
+          <p>Vista lateral (perna, tornozelo, calcanhar) e vista plantar interativa para marcar o local dos achados.</p>
+        </div>
+        <div class="comp-item">
+          <h4>Cartão lateral</h4>
+          <p>Cartão "Acompanhamento do pé diabético" na coluna esquerda com dois estados: pendente ou já avaliado.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -312,34 +341,54 @@
   <!-- 2 & 3. BAIXA E MÉDIA FIDELIDADE -->
   <section class="section-box">
     <h2>2. Evolução das 5 telas: baixa e média fidelidade</h2>
-    <p class="sub">O fluxo consolidado no Crazy 8 foi validado em cinco telas sequenciais, evoluindo do wireframe em tons de cinza para o visual navegável do PEC.</p>
+    <p class="sub">O fluxo consolidado no Crazy 8 foi validado em cinco telas sequenciais, evoluindo do wireframe em tons de cinza para o visual navegável do PEC (clique em qualquer tela para ampliar):</p>
 
-    <div class="screens-grid">
-      <div class="screen-card">
-        <div class="screen-num">1</div>
-        <h4>Entrada no atendimento</h4>
-        <p>Cartão lateral indicando avaliação pendente e botão "Pé diabético" no bloco Objetivo (ao lado do IVCF-20).</p>
-      </div>
-      <div class="screen-card">
-        <div class="screen-num">2</div>
-        <h4>Exame dos pés</h4>
-        <p>Campos clicáveis separados por pé direito e esquerdo (inspeção, sensibilidade, pulsos, deformidades e histórico).</p>
-      </div>
-      <div class="screen-card">
-        <div class="screen-num">3</div>
-        <h4>Risco sugerido</h4>
-        <p>Exibição da categoria IWGDF 0 a 3 com justificativa automática e botões para confirmar ou alterar.</p>
-      </div>
-      <div class="screen-card">
-        <div class="screen-num">4</div>
-        <h4>Conduta e retorno</h4>
-        <p>Intervalo sugerido pelo PCDT DM2, agendamento, encaminhamento em casos graves e orientações ao paciente.</p>
-      </div>
-      <div class="screen-card">
-        <div class="screen-num">5</div>
-        <h4>Confirmação no SOAP</h4>
-        <p>Resumo estruturado gravado no Objetivo, procedimento SIGTAP 03.01.04.009-5 no Plano e cartão lateral atualizado.</p>
-      </div>
+    <h3 class="sub-gallery-title">Baixa fidelidade (5 telas em cinza — estrutura e fluxo)</h3>
+    <div class="proto-strip">
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/baixa-1-entrada.jpg" alt="Baixa fidelidade Tela 1: Entrada no atendimento" loading="lazy">
+        <figcaption>1. Entrada no atendimento</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/baixa-2-exame.jpg" alt="Baixa fidelidade Tela 2: Exame dos pés" loading="lazy">
+        <figcaption>2. Exame dos pés</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/baixa-3-risco.jpg" alt="Baixa fidelidade Tela 3: Risco sugerido" loading="lazy">
+        <figcaption>3. Risco sugerido</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/baixa-4-conduta.jpg" alt="Baixa fidelidade Tela 4: Conduta e retorno" loading="lazy">
+        <figcaption>4. Conduta e retorno</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/baixa-5-confirmacao.jpg" alt="Baixa fidelidade Tela 5: Confirmação no SOAP" loading="lazy">
+        <figcaption>5. Confirmação no SOAP</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-gallery-title">Média fidelidade (mesmas 5 telas com visual e cores do PEC)</h3>
+    <div class="proto-strip">
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/media-1-entrada.jpg" alt="Média fidelidade Tela 1: Entrada no atendimento" loading="lazy">
+        <figcaption>1. Entrada no atendimento</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/media-2-exame.jpg" alt="Média fidelidade Tela 2: Exame dos pés" loading="lazy">
+        <figcaption>2. Exame dos pés</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/media-3-risco.jpg" alt="Média fidelidade Tela 3: Risco sugerido" loading="lazy">
+        <figcaption>3. Risco sugerido</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/media-4-conduta.jpg" alt="Média fidelidade Tela 4: Conduta e retorno" loading="lazy">
+        <figcaption>4. Conduta e retorno</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/05-prototipacao/media-5-confirmacao.jpg" alt="Média fidelidade Tela 5: Confirmação no SOAP" loading="lazy">
+        <figcaption>5. Confirmação no SOAP</figcaption>
+      </figure>
     </div>
 
     <div class="evolution-row">
@@ -366,32 +415,10 @@
     <p class="sub">Resposta direta ao principal achado da entrevista (Pergunta 13): preservar o julgamento clínico da enfermeira ao mesmo tempo em que o sistema automatiza a regra do IWGDF.</p>
 
     <div class="key-layout">
-      <div class="key-mock">
-        <div class="mock-bar">
-          <span>SAÚDE e-SUS · Atenção Primária</span>
-          <span>Passo 2 de 3 · Classificação de risco</span>
-        </div>
-        <div class="mock-risk-box">
-          <div>
-            <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:#9a3412;">Risco sugerido</div>
-            <div class="lvl">2 · Moderado</div>
-            <div class="meta">Reavaliar a cada 3 a 6 meses</div>
-          </div>
-          <ul>
-            <li><strong>Por que esse risco:</strong></li>
-            <li>• Perda de sensibilidade protetora — pé esquerdo (monofilamento)</li>
-            <li>• Deformidade: dedo em garra — pé direito</li>
-            <li style="font-size:11.5px; color:#64748b;">Regra IWGDF: perda de sensibilidade + deformidade = categoria 2</li>
-          </ul>
-        </div>
-        <div class="mock-decision">
-          <strong>A decisão é da profissional</strong>
-          <div class="mock-btns">
-            <span class="mbtn mbtn-fill">Confirmo o risco 2</span>
-            <span class="mbtn mbtn-out">Alterar categoria (justificativa obrigatória)</span>
-          </div>
-        </div>
-      </div>
+      <figure class="photo-card wide" style="height: 100%; justify-content: space-between;">
+        <img src="../../assets/evidencias/05-prototipacao/tela-chave-decisao.jpg" alt="Tela-chave de classificação de risco sugerida com botões para confirmar ou alterar categoria" loading="lazy" style="height: 100%; min-height: 290px;">
+        <figcaption>Tela-chave de decisão clínica: exibe o risco sugerido, o motivo por extenso e a confirmação pela profissional (clique para ampliar)</figcaption>
+      </figure>
 
       <div class="key-rules">
         <div class="rule-card">
@@ -470,12 +497,31 @@
       </a>
       <small>Protótipo acadêmico com dados fictícios · UFSC 2026</small>
     </div>
+    <div class="func-screens">
+      <figure class="photo-card wide">
+        <img src="../../assets/evidencias/05-prototipacao/funcional-1-exame.jpg" alt="Tela do protótipo funcional: preenchimento do exame por pé com vista plantar" loading="lazy">
+        <figcaption>Protótipo funcional: preenchimento rápido por pé com vista plantar interativa e casos de teste</figcaption>
+      </figure>
+      <figure class="photo-card wide">
+        <img src="../../assets/evidencias/05-prototipacao/funcional-2-resumo.jpg" alt="Tela do protótipo funcional: atendimento finalizado com resumo no prontuário e SIGTAP lançado" loading="lazy">
+        <figcaption>Protótipo funcional: atendimento finalizado com resumo estruturado, risco confirmado e SIGTAP 03.01.04.009-5</figcaption>
+      </figure>
+    </div>
   </section>
 
   <footer>
     Universidade Federal de Santa Catarina · Mestrado Profissional em Informática em Saúde · 2026
   </footer>
 </div>
-
+<div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt=""></div>
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.photo-card img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('open'));
+</script>
 </body>
 </html>

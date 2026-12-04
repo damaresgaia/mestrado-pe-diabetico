@@ -227,8 +227,30 @@
     border-top: 2px solid rgba(0,0,0,0.06); margin-top: 40px;
   }
 
+  /* Galerias de Evidências (Brainwriting e Crazy 8) */
+  .sub-gallery-title { font-family: 'Outfit'; font-size: 16px; font-weight: 800; margin: 24px 0 12px; color: #0f172a; }
+  .sheets-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .dinamica-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .crazy-photos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+  .photo-card {
+    background: #f8fafc; border: 2.5px solid var(--border-dark); border-radius: 14px; overflow: hidden;
+    box-shadow: 3px 4px 0 var(--border-dark); cursor: zoom-in; transition: transform .15s;
+    display: flex; flex-direction: column;
+  }
+  .photo-card:hover { transform: translateY(-2px); }
+  .photo-card img { width: 100%; height: 220px; object-fit: cover; display: block; border-bottom: 2px solid var(--border-dark); }
+  .crazy-photos-grid .photo-card img { height: 280px; }
+  .dinamica-grid .photo-card img { height: 150px; }
+  .photo-card figcaption { padding: 8px 10px; font-size: 12px; color: #334155; font-weight: 600; line-height: 1.35; }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.88); display: none;
+    align-items: center; justify-content: center; padding: 24px; z-index: 999; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 12px; border: 3px solid #fff; background: #fff; }
+
   @media (max-width: 960px) {
-    .tools-grid, .hta-meta, .hta-flow, .bw-grid, .crazy-flow, .split-notes { grid-template-columns: 1fr; }
+    .tools-grid, .hta-meta, .hta-flow, .bw-grid, .crazy-flow, .split-notes, .sheets-grid, .dinamica-grid, .crazy-photos-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -408,12 +430,71 @@
         </ul>
       </div>
     </div>
+
+    <h3 class="sub-gallery-title">Registros originais das folhas no papel (clique para ampliar)</h3>
+    <div class="sheets-grid">
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-folha-a-frente.jpg" alt="Folha A frente - Registro do exame" loading="lazy">
+        <figcaption>Folha A (frente): Registro do exame</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-folha-a-verso.jpg" alt="Folha A verso - Registro do exame" loading="lazy">
+        <figcaption>Folha A (verso): Continuação</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-folha-b-frente.jpg" alt="Folha B frente - Classificação de risco" loading="lazy">
+        <figcaption>Folha B (frente): Classificação de risco</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-folha-b-verso.jpg" alt="Folha B verso - Classificação de risco" loading="lazy">
+        <figcaption>Folha B (verso): Continuação</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-folha-c.jpg" alt="Folha C - Busca ativa" loading="lazy">
+        <figcaption>Folha C: Busca ativa</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-gallery-title">Registros da equipe durante a dinâmica</h3>
+    <div class="dinamica-grid">
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-dinamica-1.jpg" alt="Equipe reunida na dinâmica de ideação 1" loading="lazy">
+        <figcaption>Revisão do Canvas antes do Brainwriting</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-dinamica-2.jpg" alt="Equipe reunida na dinâmica de ideação 2" loading="lazy">
+        <figcaption>Rodadas de escrita silenciosa em grupo</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-dinamica-3.jpg" alt="Equipe reunida na dinâmica de ideação 3" loading="lazy">
+        <figcaption>Registro manual das ideias nas folhas</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/brainwriting-dinamica-4.jpg" alt="Equipe reunida na dinâmica de ideação 4" loading="lazy">
+        <figcaption>Leitura coletiva e votação final</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- 3. CRAZY 8 -->
   <section class="section-box">
     <h2>3. Crazy 8: o fluxo de 5 telas que foi para o protótipo</h2>
-    <p class="sub">Três folhas dobradas em 8 quadros (1 minuto por quadro = 24 telas esboçadas). Os pontos em comum convergiram em cinco telas sequenciais:</p>
+    <p class="sub">Três folhas dobradas em 8 quadros (1 minuto por quadro = 24 telas esboçadas). Clique nos esboços abaixo para ampliar e veja o fluxo consolidado de cinco telas:</p>
+
+    <div class="crazy-photos-grid">
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/crazy8-esboco-1.jpg" alt="Crazy 8 Esboço 1: fluxo completo do prontuário ao SIGTAP" loading="lazy">
+        <figcaption><strong>Esboço 1:</strong> fluxo completo, do prontuário à confirmação do SIGTAP</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/crazy8-esboco-2.jpg" alt="Crazy 8 Esboço 2: formulário detalhado por pé dentro do SOAP" loading="lazy">
+        <figcaption><strong>Esboço 2:</strong> formulário detalhado por pé, dentro do SOAP</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="../../assets/evidencias/04-ideacao/crazy8-esboco-3.jpg" alt="Crazy 8 Esboço 3: gestão, dashboard, notificações, mapa podal e autocuidado" loading="lazy">
+        <figcaption><strong>Esboço 3:</strong> gestão, dashboard, notificações, mapa podal e autocuidado</figcaption>
+      </figure>
+    </div>
 
     <div class="crazy-flow">
       <div class="crazy-card">
@@ -539,6 +620,15 @@
     Universidade Federal de Santa Catarina · Mestrado Profissional em Informática em Saúde · 2026
   </footer>
 </div>
-
+<div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt=""></div>
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('.photo-card img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => e.key === 'Escape' && lb.classList.remove('open'));
+</script>
 </body>
 </html>
