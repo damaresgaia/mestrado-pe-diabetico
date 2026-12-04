@@ -155,6 +155,40 @@
     color: #475569;
     line-height: 1.35;
   }
+  .method-note {
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: #fef9c3;
+    border: 2px solid var(--border-dark);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--border-dark);
+    font-size: 13.5px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .method-note a {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #fff;
+    border: 2px solid var(--border-dark);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 12.5px;
+    text-decoration: none;
+    box-shadow: 2px 2px 0 var(--border-dark);
+    white-space: nowrap;
+    transition: transform .15s;
+  }
+  .method-note a:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--border-dark);
+  }
 
   /* LINHA DO TEMPO COM CARDS E SETAS PONTILHADAS */
   .timeline-container {
@@ -474,6 +508,10 @@
         <span class="metric-val">0</span>
         <span class="metric-desc">campos estruturados específicos para o exame do pé no PEC hoje: apenas texto livre em membros inferiores.</span>
       </div>
+    </div>
+    <div class="method-note">
+      <span><strong>Base metodológica:</strong> todas as etapas, dinâmicas e ferramentas deste projeto foram conduzidas com base no livro fornecido pelo professor da disciplina, <em>Desenvolvimento de Software Centrado no Usuário</em> (Wazlawick et al., UFSC, 2025).</span>
+      <a href="referencias/disciplina/Desenvolvimento-de-Software-Centrado-no-Usuário.pdf" target="_blank">Abrir Livro (PDF) →</a>
     </div>
   </section>
 
